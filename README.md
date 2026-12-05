@@ -1,22 +1,35 @@
 # 蓝匣压缩 · Lanxia Archive
 
-蓝匣压缩 是一款 Windows 压缩工具，重点处理旧 ZIP 的中日文文件名。可以打开压缩包、预览其中的图片和文本、检查完整性，并创建 ZIP 或 7z。
+简体中文 | [English](README.en.md) | [日本語](README.ja.md)
 
-![蓝匣压缩 图标预览](docs/icon-preview.png)
+蓝匣压缩是一款 Windows 压缩工具，重点处理**旧 ZIP 在不同语言的电脑上打开时文件名乱码**的问题。打开压缩包后，可以先确认文件名和预览内容，再选择要解压的文件。
 
-界面和安装程序支持简体中文、English、日本語。软件默认使用 Windows 的受支持界面语言，也可从窗口右上角的「语言」菜单切换。切换后会重启并重新打开当前压缩包。命令行可用 `darc --lang en-US --help` 指定提示语言，也支持 `zh-CN` 和 `ja-JP`。
+![蓝匣压缩的应用图标和压缩文件图标](docs/icon-preview.png)
 
-## 安装
+## 解决什么问题
 
-从 [GitHub Releases](https://github.com/siyucong/Lanxia-Archive/releases) 下载 `DeepArc-Setup-1.0.0-win-x64.exe`。安装程序面向 Windows 10 22H2 和 Windows 11 的 x64 环境，包含 .NET 10 桌面运行时。可以从 Windows「设置 → 应用 → 已安装的应用」卸载。
+旧工具可能用 Shift-JIS、GBK 或 Big5 写入文件名，却没有在 ZIP 里留下明确的编码标记。读取工具如果按另一种代码页解码，文件内容完整也可能出现乱码。例如，日本版旧软件的 ZIP 在中文 Windows 上打开时，`日本語のファイル.txt` 可能显示成一串难以辨认的字符。 [ZIP 格式规范](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
 
-安装后，在 蓝匣压缩 窗口中点「文件关联」，或从开始菜单打开「蓝匣压缩 - 文件关联」，然后在 Windows 默认应用中选择扩展名。启用资源管理器集成后，按住 Shift 右键单个文件或文件夹，可选一键打包为 ZIP、7z、加密打包或压缩添加到指定位置。
+- **先读标记，再自动推断。** 用 ZIP 内的 UTF-8 标志和有效的 Unicode 路径字段识别文件名。对于缺少标记的条目，结合包内多个名称判断编码，适合单个文件名太短、难以判断的情况。
+- **看见结果再决定。** 窗口会显示识别出的编码。将鼠标停在状态栏的编码上可查看候选，识别不确定时可在「文件名编码」里换一个编码，立即核对列表。
+- **解压前先看内容。** 可以预览包里的图片和文本，再解压整个包或选中的条目。自动推断的重点是 ZIP，部分其他格式由底层读取库解码。
 
-## 格式
+## 安装与语言
 
-首版实测可打开 11 类格式、覆盖 16 个扩展名。
+适用于 Windows 10 22H2 和 Windows 11（x64）。GitHub 暂无已发布的安装包；可用已有的本地安装包，或按下文从源码构建。 [GitHub Releases](https://github.com/siyucong/Lanxia-Archive/releases)
 
-| 格式 | 扩展名 |
+| 安装包 | 适用情况 |
+| --- | --- |
+| 离线版 | 自带 .NET 桌面运行时，可断网安装 |
+| 轻量版 | 电脑已经安装 .NET 10 桌面运行时（x64）时，可断网安装和使用 |
+
+界面和安装程序支持简体中文、English、日本語。软件默认采用 Windows 的受支持界面语言，可在右上角的「语言」菜单切换。切换后会重启并重新打开当前压缩包。命令行可用 `darc --lang zh-CN --help` 查看相应语言的帮助，也支持 `en-US` 和 `ja-JP`。
+
+在窗口或开始菜单打开「文件关联」，可到 Windows 默认应用中选择关联格式。安装时启用资源管理器集成后，按住 Shift 右键单个文件或文件夹，可一键打包为 ZIP、7z、加密打包或指定保存位置。可在 Windows「设置 → 应用 → 已安装的应用」卸载。
+
+## 支持格式
+
+| 读取 | 扩展名 |
 | --- | --- |
 | ZIP | `.zip`、`.zipx` |
 | 7-Zip | `.7z` |
@@ -30,7 +43,7 @@
 | CAB | `.cab` |
 | ISO | `.iso` |
 
-创建支持 ZIP 和 7z。ZIP 文件名支持 UTF-8、GB18030、Big5 和 Shift-JIS 等，自动检测后也可以手动切换。写入端暂不支持 ZIP64。
+可创建 ZIP 和 7z，也可以检查压缩包完整性。用于创建 ZIP 的写入器暂不支持 ZIP64。
 
 ## 从源码构建
 
@@ -42,14 +55,10 @@ dotnet run --project src/DeepArc.App
 dotnet run --project src/DeepArc.Cli -- --help
 ```
 
-使用 `tools/make-icon.ps1` 从 SVG 重新导出图标，需要 Python、Pillow 和 PySide6。安装包的构建脚本为 `tools/build-installer.ps1`，参数分别指向 Inno Setup 6 编译器、简体中文语言文件和 7-Zip 26.03 的许可证。编译好的安装包输出到 `releases/`。
+用 `tools/make-icon.ps1` 导出图标，需要 Python、Pillow 和 PySide6。`tools/build-installer.ps1` 需要传入 Inno Setup 6 编译器、简体中文语言文件和 7-Zip 26.03 许可证的路径，构建产物位于 `releases/`。默认生成离线版，加 `-Slim` 生成轻量版。
 
-默认构建离线安装包，内含 .NET 桌面运行时。加上 `-Slim` 可构建轻量安装包，适用于已安装 .NET 10 桌面运行时（x64）的 Windows。两种安装包提供相同的压缩功能、预览、右键菜单和文件关联入口。
+## 作者与许可证
 
-## 开发者标识与依赖
+由 **siyucong** 开发。项目源码采用 [Apache License 2.0](LICENSE)，作者署名见 [NOTICE](NOTICE)，个人标识的使用说明见 [BRANDING.md](BRANDING.md)。
 
-蓝匣压缩 由 **siyucong** 开发。源码采用 [Apache License 2.0](LICENSE)，作者署名见 [NOTICE](NOTICE)。
-
-个人开发标识以 SVG 保存，蓝色拉链压缩包图标和安装界面都使用了它。标识单独保留权利，见 [BRANDING.md](BRANDING.md)。
-
-蓝匣压缩 使用 SharpCompress、SharpSevenZip 和 7-Zip。它们各自适用原有许可证，安装包的 `licenses/` 目录包含许可文件和上游源码地址。
+项目使用 SharpCompress、SharpSevenZip 和 7-Zip。第三方库各自适用原有许可证，安装包的 `licenses/` 目录包含许可文件和上游源码地址。

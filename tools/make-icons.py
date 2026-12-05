@@ -44,7 +44,7 @@ def save_preview(artwork: tuple[Path, Path]) -> None:
     heading = ImageFont.truetype("segoeuib.ttf", 17)
     for dark, y in ((False, 14), (True, 188)):
         surface, ink = ("#172131", "#ebf2fc") if dark else ("#ffffff", "#253850")
-        for source, label, x in zip(artwork, ("DeepArc", "Archive file"), (14, 406)):
+        for source, label, x in zip(artwork, ("Lanxia Archive", "Archive file"), (14, 406)):
             draw.rounded_rectangle((x, y, x + 380, y + 160), radius=17, fill=surface)
             draw.text((x + 20, y + 23), label, font=heading, fill=ink)
             for size, center in zip((16, 24, 32, 48, 112), (32, 82, 132, 187, 298)):
