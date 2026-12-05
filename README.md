@@ -8,7 +8,7 @@
 
 ## 安装
 
-从 [GitHub Releases](https://github.com/siyucong/DeepArc/releases) 下载 `DeepArc-Setup-1.0.0-win-x64.exe`。安装程序面向 Windows 10 22H2 和 Windows 11 的 x64 环境，包含 .NET 10 桌面运行时。可以从 Windows「设置 → 应用 → 已安装的应用」卸载。
+从 [GitHub Releases](https://github.com/siyucong/Lanxia-Archive/releases) 下载 `DeepArc-Setup-1.0.0-win-x64.exe`。安装程序面向 Windows 10 22H2 和 Windows 11 的 x64 环境，包含 .NET 10 桌面运行时。可以从 Windows「设置 → 应用 → 已安装的应用」卸载。
 
 安装后，在 蓝匣压缩 窗口中点「文件关联」，或从开始菜单打开「蓝匣压缩 - 文件关联」，然后在 Windows 默认应用中选择扩展名。启用资源管理器集成后，按住 Shift 右键单个文件或文件夹，可选一键打包为 ZIP、7z、加密打包或压缩添加到指定位置。
 
