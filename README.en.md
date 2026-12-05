@@ -4,15 +4,20 @@
 
 Lanxia Archive is a Windows archive utility designed for **legacy ZIPs whose filenames become garbled across languages and systems**. Check the filenames and preview the contents before choosing what to extract.
 
+## Why I built it
+
+I often ran into garbled Japanese filenames when opening archives for Japanese-language games. That made it hard to find the file I wanted. I built Lanxia Archive to make that part easier. I wanted to read Chinese and Japanese filenames, see what was inside, and extract just the files I needed. When creating a new archive, I also wanted those names to stay readable on a PC set to another language.
+
 ![Lanxia Archive application and archive file icons](docs/icon-preview.png)
 
-## What problem does it solve?
+## Key advantages
 
 Older tools may write ZIP entry names in Shift-JIS, GBK, or Big5 without clearly identifying the encoding. An archive reader using a different code page can show unreadable names even when the files themselves are intact. For example, `日本語のファイル.txt` in an older Japanese software archive may look garbled on a Chinese Windows installation. [ZIP format specification](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
 
 - **Read the metadata, then infer the encoding.** Lanxia uses the ZIP UTF-8 flag and valid Unicode path fields when available. For unmarked entries, it considers multiple names in the same archive, which helps when any one name is too short to provide much evidence.
 - **Review the result before extracting.** The window displays the detected encoding. Hover over it in the status bar to see the candidates. If the result looks wrong, choose another option under **Filename encoding** and check the updated list.
 - **Preview files inside the archive.** Open image and text previews, then extract the full archive or only selected items. Automatic encoding inference focuses on ZIP. The underlying reader decodes names for some other formats.
+- **Keep Chinese and Japanese filenames when repacking.** For unencrypted ZIPs, Lanxia writes filenames in UTF-8 and marks them as such so they are easier to read on PCs set to a different language.
 
 ## Installation and languages
 
