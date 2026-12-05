@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Text;
 
 namespace DeepArc.Core.Text;
@@ -13,7 +14,7 @@ public sealed class NameEncodingResult
     /// <summary>Winning codec name, or null when nothing could be decoded.</summary>
     public string? Codec { get; init; }
 
-    public string DisplayName { get; init; } = "未识别";
+    public string DisplayName { get; init; } = T("EncodingUnrecognized");
 
     /// <summary>True when the codec came from the archive's own metadata (UTF-8 flag / Unicode extra field) or the user.</summary>
     public bool Trusted { get; init; }
@@ -84,11 +85,20 @@ public static class NameEncodingResolver
         }
 
         var scores = new List<CodecScore>();
+        // Every shortlisted code page maps printable ASCII to the same characters.
+        // Each such name scores exactly 1, regardless of length or candidate.
+        bool printableAscii = undecided.All(n =>
+            n.RawBytes.AsSpan().IndexOfAnyExceptInRange((byte)' ', (byte)'~') < 0);
 
         foreach (var candidate in EncodingCandidates.All)
         {
             if (!EncodingCandidates.TryGetStrict(candidate.Name, out var enc))
                 continue;
+            if (printableAscii)
+            {
+                scores.Add(new CodecScore(candidate.Name, candidate.DisplayName, undecided.Count));
+                continue;
+            }
 
             double total = 0;
             bool disqualified = false;
@@ -122,7 +132,8 @@ public static class NameEncodingResolver
 
         // A pure-ASCII archive is "UTF-8 compatible"; label it as such rather than
         // claiming a legacy codec won a race it did not really contest.
-        bool allAscii = undecided.All(n => n.RawBytes.All(b => b < 0x80));
+        bool allAscii = printableAscii || undecided.All(n =>
+            n.RawBytes.AsSpan().IndexOfAnyInRange((byte)0x80, byte.MaxValue) < 0);
 
         return new NameEncodingResult
         {
@@ -140,23 +151,23 @@ public static class NameEncodingResolver
 
         if (name.FlaggedUtf8)
         {
-            source = "UTF-8 标志位";
+            source = T("Utf8Flag");
             return DecodeStrict(name.RawBytes, EncodingCandidates.Utf8.Name);
         }
 
         if (!string.IsNullOrEmpty(name.UnicodePathExtra))
         {
-            source = "Unicode 扩展字段";
+            source = T("UnicodeField");
             return name.UnicodePathExtra;
         }
 
         if (archiveResult.Codec is null)
         {
-            source = "回退 (GB18030)";
+            source = T("FallbackSource");
             return DecodeStrict(name.RawBytes, "gb18030");
         }
 
-        source = archiveResult.Trusted ? $"{archiveResult.DisplayName} (可信)" : archiveResult.DisplayName;
+        source = archiveResult.Trusted ? T("TrustedEncoding", archiveResult.DisplayName) : archiveResult.DisplayName;
         return DecodeStrict(name.RawBytes, archiveResult.Codec);
     }
 

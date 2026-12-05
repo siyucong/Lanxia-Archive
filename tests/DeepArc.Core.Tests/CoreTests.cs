@@ -1,6 +1,7 @@
 using System.Text;
 using DeepArc.Core.Archives;
 using DeepArc.Core.Preview;
+using DeepArc.Core.Text;
 using Xunit;
 
 namespace DeepArc.Core.Tests;
@@ -22,6 +23,23 @@ public sealed class ArchiveEncodingTests : IDisposable
     }
 
     private string Temp(string name) => Path.Combine(_directory, name);
+
+    [Fact]
+    public void Printable_ascii_archive_ties_all_available_codecs()
+    {
+        var result = NameEncodingResolver.Resolve([
+            new("report.txt"u8.ToArray(), false, null),
+            new("folder/~notes.csv"u8.ToArray(), false, null),
+            new("日本語.txt"u8.ToArray(), true, null),
+            new([0xff], false, "内容.txt")
+        ]);
+
+        Assert.Equal("ASCII / UTF-8", result.DisplayName);
+        Assert.False(result.Trusted);
+        Assert.True(result.IsAmbiguous);
+        Assert.Equal(6, result.Scores.Count);
+        Assert.All(result.Scores, score => Assert.Equal(2d, score.Score));
+    }
 
     [Fact]
     public void Resolves_simplified_chinese_gbk_names()

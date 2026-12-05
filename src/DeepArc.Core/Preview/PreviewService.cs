@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Text;
 using DeepArc.Core.Archives;
 using DeepArc.Core.Text;
@@ -105,7 +106,9 @@ public static class PreviewService
     }
 
     /// <summary>Cheap type-only check, used to decide whether a thumbnail is worth loading.</summary>
-    public static FileTypeInfo DetectType(string entryName, byte[] head)
+    public static FileTypeInfo DetectType(string entryName, byte[] head) => DetectType(entryName, head.AsSpan());
+
+    public static FileTypeInfo DetectType(string entryName, ReadOnlySpan<byte> head)
     {
         try { return FileTypeDetector.Detect(head, entryName); }
         catch { return FileTypeInfo.Unknown; }
@@ -119,7 +122,7 @@ public static class PreviewService
                 Kind = PreviewKind.TooLarge,
                 Type = type,
                 TotalBytes = declaredSize,
-                Message = $"图片过大 ({ArchiveEntryInfo.FormatSize(declaredSize)})，暂不预览。",
+                Message = T("LargeImage", ArchiveEntryInfo.FormatSize(declaredSize)),
             };
 
         // The head has already been consumed, so stitch it back together with the rest.
@@ -174,7 +177,7 @@ public static class PreviewService
             Kind = PreviewKind.Text,
             Type = type,
             Text = sniff.Text,
-            EncodingName = sniff.Confident ? sniff.DisplayName : $"{sniff.DisplayName} (检测)",
+            EncodingName = sniff.Confident ? sniff.DisplayName : T("EncodingDetected", sniff.DisplayName),
             Truncated = truncated,
             TotalBytes = declaredSize,
         };
@@ -187,13 +190,13 @@ public static class PreviewService
         var builder = new StringBuilder(shown * 4 + 512);
 
         // Lead with the identification: the hex below is evidence, not the message.
-        builder.AppendLine($"文件类型: {type.Display}");
+        builder.AppendLine(T("DetectType", type.Display));
         if (!string.IsNullOrEmpty(type.MimeType) && type.MimeType != "application/octet-stream")
             builder.AppendLine($"MIME: {type.MimeType}");
-        builder.AppendLine($"大小: {ArchiveEntryInfo.FormatSize(declaredSize)}" +
-                           (declaredSize > shown ? $"，以下为前 {shown} 字节" : string.Empty));
+        builder.AppendLine(T("DetectSize", ArchiveEntryInfo.FormatSize(declaredSize)) +
+                           (declaredSize > shown ? T("DetectFirstBytes", shown) : string.Empty));
         builder.AppendLine();
-        builder.AppendLine("偏移(h)   00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F  文本");
+        builder.AppendLine(T("HexHeader"));
         builder.AppendLine();
 
         for (int offset = 0; offset < shown; offset += 16)

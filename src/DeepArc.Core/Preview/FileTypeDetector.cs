@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Buffers.Binary;
 using System.Text;
 
@@ -42,7 +43,7 @@ public sealed record FileTypeInfo(
         }
     }
 
-    public static readonly FileTypeInfo Unknown = new("未知格式", "", "application/octet-stream", FileCategory.Unknown);
+    public static FileTypeInfo Unknown => new(T("UnknownType"), "", "application/octet-stream", FileCategory.Unknown);
 }
 
 /// <summary>
@@ -67,28 +68,28 @@ public static class FileTypeDetector
         {
             // IHDR width/height are big-endian at offset 16
             if (head.Length >= 24)
-                return new FileTypeInfo("PNG 图片", ".png", "image/png", FileCategory.Image,
+                return new FileTypeInfo(T("TypePng"), ".png", "image/png", FileCategory.Image,
                     BinaryPrimitives.ReadInt32BigEndian(head[16..]), BinaryPrimitives.ReadInt32BigEndian(head[20..]));
-            return new FileTypeInfo("PNG 图片", ".png", "image/png", FileCategory.Image);
+            return new FileTypeInfo(T("TypePng"), ".png", "image/png", FileCategory.Image);
         }
 
         if (StartsWith(head, [0xFF, 0xD8, 0xFF]))
         {
             var (w, h) = ReadJpegSize(head);
-            return new FileTypeInfo("JPEG 图片", ".jpg", "image/jpeg", FileCategory.Image, w, h);
+            return new FileTypeInfo(T("TypeJpeg"), ".jpg", "image/jpeg", FileCategory.Image, w, h);
         }
 
         if (StartsWith(head, "GIF87a"u8) || StartsWith(head, "GIF89a"u8))
         {
             if (head.Length >= 10)
-                return new FileTypeInfo("GIF 动图/图片", ".gif", "image/gif", FileCategory.Image,
+                return new FileTypeInfo(T("TypeGif"), ".gif", "image/gif", FileCategory.Image,
                     BinaryPrimitives.ReadUInt16LittleEndian(head[6..]), BinaryPrimitives.ReadUInt16LittleEndian(head[8..]));
-            return new FileTypeInfo("GIF 图片", ".gif", "image/gif", FileCategory.Image);
+            return new FileTypeInfo(T("TypeGif"), ".gif", "image/gif", FileCategory.Image);
         }
 
         if (StartsWith(head, [0x42, 0x4D]) && head.Length >= 26)
         {
-            return new FileTypeInfo("BMP 位图", ".bmp", "image/bmp", FileCategory.Image,
+            return new FileTypeInfo(T("TypeBmp"), ".bmp", "image/bmp", FileCategory.Image,
                 BinaryPrimitives.ReadInt32LittleEndian(head[18..]), BinaryPrimitives.ReadInt32LittleEndian(head[22..]));
         }
 
@@ -98,23 +99,23 @@ public static class FileTypeDetector
             if (Ascii(fourcc) == "WEBP")
             {
                 var (w, h) = ReadWebpSize(head);
-                return new FileTypeInfo("WebP 图片", ".webp", "image/webp", FileCategory.Image, w, h);
+                return new FileTypeInfo(T("TypeWebp"), ".webp", "image/webp", FileCategory.Image, w, h);
             }
-            if (Ascii(fourcc) == "WAVE") return new FileTypeInfo("WAV 音频", ".wav", "audio/wav", FileCategory.Audio);
-            if (Ascii(fourcc) == "AVI ") return new FileTypeInfo("AVI 视频", ".avi", "video/x-msvideo", FileCategory.Video);
+            if (Ascii(fourcc) == "WAVE") return new FileTypeInfo(T("TypeWav"), ".wav", "audio/wav", FileCategory.Audio);
+            if (Ascii(fourcc) == "AVI ") return new FileTypeInfo(T("TypeAvi"), ".avi", "video/x-msvideo", FileCategory.Video);
         }
 
         if (StartsWith(head, [0x49, 0x49, 0x2A, 0x00]) || StartsWith(head, [0x4D, 0x4D, 0x00, 0x2A]))
-            return new FileTypeInfo("TIFF 图片", ".tif", "image/tiff", FileCategory.Image);
+            return new FileTypeInfo(T("TypeTiff"), ".tif", "image/tiff", FileCategory.Image);
 
         if (StartsWith(head, [0x00, 0x00, 0x01, 0x00]))
-            return new FileTypeInfo("Windows 图标", ".ico", "image/x-icon", FileCategory.Image);
+            return new FileTypeInfo(T("TypeIco"), ".ico", "image/x-icon", FileCategory.Image);
 
         if (StartsWith(head, "8BPS"u8))
-            return new FileTypeInfo("Photoshop 文档", ".psd", "image/vnd.adobe.photoshop", FileCategory.Image);
+            return new FileTypeInfo(T("TypePsd"), ".psd", "image/vnd.adobe.photoshop", FileCategory.Image);
 
         if (StartsWith(head, [0x00, 0x00, 0x01, 0xBA]) || StartsWith(head, [0x00, 0x00, 0x01, 0xB3]))
-            return new FileTypeInfo("MPEG 视频", ".mpg", "video/mpeg", FileCategory.Video);
+            return new FileTypeInfo(T("TypeMpeg"), ".mpg", "video/mpeg", FileCategory.Video);
 
         // ---------------------------------------------------------------- video / audio
         if (head.Length >= 12 && Ascii(head[4..8]) == "ftyp")
@@ -122,31 +123,31 @@ public static class FileTypeDetector
             string brand = Ascii(head[8..12]).Trim();
             return brand switch
             {
-                "qt" => new FileTypeInfo("QuickTime 视频", ".mov", "video/quicktime", FileCategory.Video),
-                "avif" or "avis" => new FileTypeInfo("AVIF 图片", ".avif", "image/avif", FileCategory.Image),
-                "heic" or "heix" or "mif1" => new FileTypeInfo("HEIC 图片", ".heic", "image/heic", FileCategory.Image),
-                "M4A" => new FileTypeInfo("M4A 音频", ".m4a", "audio/mp4", FileCategory.Audio),
-                _ => new FileTypeInfo("MP4 视频", ".mp4", "video/mp4", FileCategory.Video, Detail: brand),
+                "qt" => new FileTypeInfo(T("TypeMov"), ".mov", "video/quicktime", FileCategory.Video),
+                "avif" or "avis" => new FileTypeInfo(T("TypeAvif"), ".avif", "image/avif", FileCategory.Image),
+                "heic" or "heix" or "mif1" => new FileTypeInfo(T("TypeHeic"), ".heic", "image/heic", FileCategory.Image),
+                "M4A" => new FileTypeInfo(T("TypeM4a"), ".m4a", "audio/mp4", FileCategory.Audio),
+                _ => new FileTypeInfo(T("TypeMp4"), ".mp4", "video/mp4", FileCategory.Video, Detail: brand),
             };
         }
 
         if (StartsWith(head, [0x1A, 0x45, 0xDF, 0xA3]))
-            return new FileTypeInfo("Matroska/WebM 视频", ".mkv", "video/x-matroska", FileCategory.Video);
+            return new FileTypeInfo(T("TypeMkv"), ".mkv", "video/x-matroska", FileCategory.Video);
 
         if (StartsWith(head, "ID3"u8) || (head[0] == 0xFF && (head[1] & 0xE0) == 0xE0))
-            return new FileTypeInfo("MP3 音频", ".mp3", "audio/mpeg", FileCategory.Audio);
+            return new FileTypeInfo(T("TypeMp3"), ".mp3", "audio/mpeg", FileCategory.Audio);
 
         if (StartsWith(head, "fLaC"u8))
-            return new FileTypeInfo("FLAC 无损音频", ".flac", "audio/flac", FileCategory.Audio);
+            return new FileTypeInfo(T("TypeFlac"), ".flac", "audio/flac", FileCategory.Audio);
 
         if (StartsWith(head, "OggS"u8))
-            return new FileTypeInfo("Ogg 音频", ".ogg", "audio/ogg", FileCategory.Audio);
+            return new FileTypeInfo(T("TypeOgg"), ".ogg", "audio/ogg", FileCategory.Audio);
 
         // ---------------------------------------------------------------- documents
         if (StartsWith(head, "%PDF"u8))
         {
             string version = head.Length >= 8 ? Ascii(head[5..8]) : "";
-            return new FileTypeInfo("PDF 文档", ".pdf", "application/pdf", FileCategory.Document, Detail: version);
+            return new FileTypeInfo(T("TypePdf"), ".pdf", "application/pdf", FileCategory.Document, Detail: version);
         }
 
         if (StartsWith(head, [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]))
@@ -154,16 +155,16 @@ public static class FileTypeDetector
             string ext = NormalizedExtension(fileName);
             return ext switch
             {
-                ".doc" => new FileTypeInfo("Word 文档 (旧版)", ".doc", "application/msword", FileCategory.Document),
-                ".xls" => new FileTypeInfo("Excel 工作簿 (旧版)", ".xls", "application/vnd.ms-excel", FileCategory.Document),
-                ".ppt" => new FileTypeInfo("PowerPoint 演示文稿 (旧版)", ".ppt", "application/vnd.ms-powerpoint", FileCategory.Document),
-                ".msi" => new FileTypeInfo("Windows 安装包", ".msi", "application/x-msi", FileCategory.Executable),
-                _ => new FileTypeInfo("OLE 复合文档", ".doc", "application/x-ole-storage", FileCategory.Document),
+                ".doc" => new FileTypeInfo(T("TypeDoc"), ".doc", "application/msword", FileCategory.Document),
+                ".xls" => new FileTypeInfo(T("TypeXls"), ".xls", "application/vnd.ms-excel", FileCategory.Document),
+                ".ppt" => new FileTypeInfo(T("TypePpt"), ".ppt", "application/vnd.ms-powerpoint", FileCategory.Document),
+                ".msi" => new FileTypeInfo(T("TypeMsi"), ".msi", "application/x-msi", FileCategory.Executable),
+                _ => new FileTypeInfo(T("TypeOle"), ".doc", "application/x-ole-storage", FileCategory.Document),
             };
         }
 
         if (StartsWith(head, "{\\rtf"u8))
-            return new FileTypeInfo("RTF 富文本文档", ".rtf", "application/rtf", FileCategory.Document);
+            return new FileTypeInfo(T("TypeRtf"), ".rtf", "application/rtf", FileCategory.Document);
 
         // ---------------------------------------------------------------- archives
         if (StartsWith(head, [0x50, 0x4B, 0x03, 0x04]) ||
@@ -171,69 +172,69 @@ public static class FileTypeDetector
             StartsWith(head, [0x50, 0x4B, 0x07, 0x08]))
         {
             // OOXML files are ZIPs; the internal folder name tells them apart.
-            if (Contains(head, "word/"u8)) return new FileTypeInfo("Word 文档 (.docx)", ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", FileCategory.Document);
-            if (Contains(head, "xl/"u8)) return new FileTypeInfo("Excel 工作簿 (.xlsx)", ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", FileCategory.Document);
-            if (Contains(head, "ppt/"u8)) return new FileTypeInfo("PowerPoint 演示文稿 (.pptx)", ".pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", FileCategory.Document);
-            if (Contains(head, "META-INF/"u8)) return new FileTypeInfo("Java JAR 包", ".jar", "application/java-archive", FileCategory.Archive);
+            if (Contains(head, "word/"u8)) return new FileTypeInfo(T("TypeDocx"), ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", FileCategory.Document);
+            if (Contains(head, "xl/"u8)) return new FileTypeInfo(T("TypeXlsx"), ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", FileCategory.Document);
+            if (Contains(head, "ppt/"u8)) return new FileTypeInfo(T("TypePptx"), ".pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", FileCategory.Document);
+            if (Contains(head, "META-INF/"u8)) return new FileTypeInfo(T("TypeJar"), ".jar", "application/java-archive", FileCategory.Archive);
 
             string ext = NormalizedExtension(fileName);
             return ext switch
             {
-                ".docx" => new FileTypeInfo("Word 文档 (.docx)", ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", FileCategory.Document),
-                ".xlsx" => new FileTypeInfo("Excel 工作簿 (.xlsx)", ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", FileCategory.Document),
-                ".pptx" => new FileTypeInfo("PowerPoint 演示文稿 (.pptx)", ".pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", FileCategory.Document),
-                ".epub" => new FileTypeInfo("EPUB 电子书", ".epub", "application/epub+zip", FileCategory.Document),
-                _ => new FileTypeInfo("ZIP 压缩包", ".zip", "application/zip", FileCategory.Archive),
+                ".docx" => new FileTypeInfo(T("TypeDocx"), ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", FileCategory.Document),
+                ".xlsx" => new FileTypeInfo(T("TypeXlsx"), ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", FileCategory.Document),
+                ".pptx" => new FileTypeInfo(T("TypePptx"), ".pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation", FileCategory.Document),
+                ".epub" => new FileTypeInfo(T("TypeEpub"), ".epub", "application/epub+zip", FileCategory.Document),
+                _ => new FileTypeInfo(T("TypeZip"), ".zip", "application/zip", FileCategory.Archive),
             };
         }
 
         if (StartsWith(head, [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C]))
-            return new FileTypeInfo("7-Zip 压缩包", ".7z", "application/x-7z-compressed", FileCategory.Archive);
+            return new FileTypeInfo(T("Type7z"), ".7z", "application/x-7z-compressed", FileCategory.Archive);
         if (StartsWith(head, [0x52, 0x61, 0x72, 0x21, 0x1A, 0x07]))
-            return new FileTypeInfo("RAR 压缩包", ".rar", "application/vnd.rar", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeRar"), ".rar", "application/vnd.rar", FileCategory.Archive);
         if (StartsWith(head, [0x1F, 0x8B]))
-            return new FileTypeInfo("GZip 压缩流", ".gz", "application/gzip", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeGzip"), ".gz", "application/gzip", FileCategory.Archive);
         if (StartsWith(head, [0x42, 0x5A, 0x68]))
-            return new FileTypeInfo("BZip2 压缩流", ".bz2", "application/x-bzip2", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeBzip"), ".bz2", "application/x-bzip2", FileCategory.Archive);
         if (StartsWith(head, [0xFD, 0x37, 0x7A, 0x58, 0x5A, 0x00]))
-            return new FileTypeInfo("XZ 压缩流", ".xz", "application/x-xz", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeXz"), ".xz", "application/x-xz", FileCategory.Archive);
         if (StartsWith(head, [0x28, 0xB5, 0x2F, 0xFD]))
-            return new FileTypeInfo("Zstandard 压缩流", ".zst", "application/zstd", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeZstd"), ".zst", "application/zstd", FileCategory.Archive);
         if (StartsWith(head, [0x4D, 0x53, 0x43, 0x46]))
-            return new FileTypeInfo("CAB 压缩包", ".cab", "application/vnd.ms-cab-compressed", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeCab"), ".cab", "application/vnd.ms-cab-compressed", FileCategory.Archive);
         if (head.Length >= 6 && head[2] == (byte)'-' && head[3] == (byte)'l' && head[4] == (byte)'h')
-            return new FileTypeInfo("LHA/LZH 压缩包", ".lzh", "application/x-lzh-compressed", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeLzh"), ".lzh", "application/x-lzh-compressed", FileCategory.Archive);
         if (head.Length >= 262 && Ascii(head[257..262]) == "ustar")
-            return new FileTypeInfo("TAR 归档", ".tar", "application/x-tar", FileCategory.Archive);
+            return new FileTypeInfo(T("TypeTar"), ".tar", "application/x-tar", FileCategory.Archive);
 
         // ---------------------------------------------------------------- executables / code
         if (StartsWith(head, [0x4D, 0x5A]))
-            return new FileTypeInfo("Windows 可执行文件", ".exe", "application/x-dosexec", FileCategory.Executable);
+            return new FileTypeInfo(T("TypeExe"), ".exe", "application/x-dosexec", FileCategory.Executable);
         if (StartsWith(head, [0x7F, 0x45, 0x4C, 0x46]))
-            return new FileTypeInfo("Linux 可执行文件", "", "application/x-elf", FileCategory.Executable);
+            return new FileTypeInfo(T("TypeElf"), "", "application/x-elf", FileCategory.Executable);
         if (StartsWith(head, [0x4C, 0x00, 0x00, 0x00, 0x01, 0x14, 0x02, 0x00]))
-            return new FileTypeInfo("Windows 快捷方式", ".lnk", "application/x-ms-shortcut", FileCategory.Executable);
+            return new FileTypeInfo(T("TypeLink"), ".lnk", "application/x-ms-shortcut", FileCategory.Executable);
         if (StartsWith(head, [0xCA, 0xFE, 0xBA, 0xBE]))
-            return new FileTypeInfo("Java 字节码", ".class", "application/java-vm", FileCategory.Executable);
+            return new FileTypeInfo(T("TypeClass"), ".class", "application/java-vm", FileCategory.Executable);
         if (StartsWith(head, [0x00, 0x61, 0x73, 0x6D]))
-            return new FileTypeInfo("WebAssembly 模块", ".wasm", "application/wasm", FileCategory.Executable);
+            return new FileTypeInfo(T("TypeWasm"), ".wasm", "application/wasm", FileCategory.Executable);
         if (StartsWith(head, "ITSF"u8))
-            return new FileTypeInfo("Windows 帮助文件", ".chm", "application/vnd.ms-htmlhelp", FileCategory.Document);
+            return new FileTypeInfo(T("TypeChm"), ".chm", "application/vnd.ms-htmlhelp", FileCategory.Document);
 
         // ---------------------------------------------------------------- fonts / databases
         if (StartsWith(head, "SQLite format 3"u8))
-            return new FileTypeInfo("SQLite 数据库", ".db", "application/vnd.sqlite3", FileCategory.Database);
+            return new FileTypeInfo(T("TypeDb"), ".db", "application/vnd.sqlite3", FileCategory.Database);
         if (StartsWith(head, [0x00, 0x01, 0x00, 0x00, 0x00]) || StartsWith(head, "OTTO"u8))
-            return new FileTypeInfo("OpenType 字体", ".otf", "font/otf", FileCategory.Font);
+            return new FileTypeInfo(T("TypeOtf"), ".otf", "font/otf", FileCategory.Font);
         if (StartsWith(head, "wOFF"u8))
-            return new FileTypeInfo("WOFF 网页字体", ".woff", "font/woff", FileCategory.Font);
+            return new FileTypeInfo(T("TypeWoff"), ".woff", "font/woff", FileCategory.Font);
         if (StartsWith(head, "wOF2"u8))
-            return new FileTypeInfo("WOFF2 网页字体", ".woff2", "font/woff2", FileCategory.Font);
+            return new FileTypeInfo(T("TypeWoff2"), ".woff2", "font/woff2", FileCategory.Font);
         if (StartsWith(head, "d8:announce"u8))
-            return new FileTypeInfo("BitTorrent 种子", ".torrent", "application/x-bittorrent", FileCategory.Document);
+            return new FileTypeInfo(T("TypeTorrent"), ".torrent", "application/x-bittorrent", FileCategory.Document);
 
         // ---------------------------------------------------------------- text-ish
-        if (LooksLikeText(head)) return new FileTypeInfo("文本文件", ".txt", "text/plain", FileCategory.Text);
+        if (LooksLikeText(head)) return new FileTypeInfo(T("TypeTxt"), ".txt", "text/plain", FileCategory.Text);
 
         return FileTypeInfo.Unknown;
     }

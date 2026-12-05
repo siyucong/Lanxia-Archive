@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
@@ -82,7 +83,7 @@ public static class ZipWriterEx
         int? maxParallelism = null)
     {
         if (!output.CanSeek)
-            throw new ArgumentException("ZIP 写入需要可定位的输出流。", nameof(output));
+            throw new ArgumentException(T("SeekOutput"), nameof(output));
 
         int parallelism = Math.Clamp(maxParallelism ?? Environment.ProcessorCount, 1, 32);
         long memoryBudget = Math.Min(MaxMemoryBudget, Math.Max(BytesPerWorker, parallelism * BytesPerWorker));
@@ -182,7 +183,7 @@ public static class ZipWriterEx
             long compressedSize = output.Position - dataOffset;
 
             if (compressedSize > MaxClassic || result.Uncompressed > MaxClassic)
-                throw new NotSupportedException("条目过大，暂不支持 ZIP64。");
+                throw new NotSupportedException(T("Zip64Entry"));
 
             records.Add(new CentralRecord(
                 pending.NameBytes, pending.Flags, result.Method, result.Crc,
@@ -305,7 +306,7 @@ public static class ZipWriterEx
 
         long compressedSize = output.Position - dataOffset;
         if (compressedSize > MaxClassic || uncompressed > MaxClassic)
-            throw new NotSupportedException($"条目过大，暂不支持 ZIP64: {source.EntryPath}");
+            throw new NotSupportedException(T("Zip64EntryPath", source.EntryPath));
 
         uint crcValue = crc.Value;
         long resume = output.Position;
@@ -380,7 +381,7 @@ public static class ZipWriterEx
         long centralSize = output.Position - centralStart;
 
         if (records.Count > ushort.MaxValue || centralSize > MaxClassic || centralStart > MaxClassic)
-            throw new NotSupportedException("归档过大，暂不支持 ZIP64。");
+            throw new NotSupportedException(T("Zip64Archive"));
 
         Span<byte> end = stackalloc byte[22];
         BinaryPrimitives.WriteUInt32LittleEndian(end, EndSignature);

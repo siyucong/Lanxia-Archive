@@ -3,6 +3,31 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="WorkspaceTheme.xaml" />
+            <ResourceDictionary Source="LightPalette.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+
+        <Style TargetType="Window">
+            <Setter Property="Background" Value="{DynamicResource WindowSurface}" />
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        </Style>
+
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="{DynamicResource SurfaceQuiet}" />
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Divider}" />
+        </Style>
+
+        <Style TargetType="ProgressBar">
+            <Setter Property="Background" Value="{DynamicResource SurfaceQuiet}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryFill}" />
+        </Style>
 
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
@@ -26,8 +51,10 @@
             <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
             <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Background" Value="#FFFBFBFD" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceQuiet}" />
+            <Setter Property="Foreground" Value="{DynamicResource Ink}" />
         </Style>
 
+      </ResourceDictionary>
     </Application.Resources>
 </Application>

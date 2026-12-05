@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -5,9 +6,12 @@ namespace DeepArc.App;
 
 public partial class App : Application
 {
+    public App() => LanguageSettings.Load();
+
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        Appearance.Load();
         DispatcherUnhandledException += OnUnhandledException;
 
         if (e.Args is ["--associations"])
@@ -28,14 +32,14 @@ public partial class App : Application
         try
         {
             if (e.Args.Length != 2)
-                throw new ArgumentException("请选择一个文件或文件夹。");
+                throw new ArgumentException(T("OneFileOrFolder"));
 
             await ShellCompression.RunAsync(e.Args[0], e.Args[1]);
             Shutdown();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "DeepArc 压缩失败", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ex.Message, T("ShellErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -52,7 +56,7 @@ public partial class App : Application
         }
         catch (System.ComponentModel.Win32Exception)
         {
-            MessageBox.Show("请在 Windows 设置 → 应用 → 默认应用中搜索 DeepArc。", "文件关联");
+            MessageBox.Show(T("AssociationFallback"), T("Associations"));
         }
     }
 
@@ -60,7 +64,7 @@ public partial class App : Application
     {
         MessageBox.Show(
             e.Exception.Message,
-            "DeepArc 遇到未处理的错误",
+            T("UnexpectedError"),
             MessageBoxButton.OK,
             MessageBoxImage.Error);
 

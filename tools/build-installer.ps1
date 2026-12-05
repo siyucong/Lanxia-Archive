@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$ChineseMessages,
     [Parameter(Mandatory)][string]$SevenZipLicense,
     [string]$Version = '1.0.0',
-    [string]$RuntimeVersion = '10.0.15'
+    [string]$RuntimeVersion = '10.0.15',
+    [switch]$Slim
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,9 +22,14 @@ foreach ($document in 'LICENSE', 'NOTICE', 'BRANDING.md') {
     Copy-Item -LiteralPath (Join-Path $root $document) -Destination $stage
 }
 
+$deployment = if ($Slim) {
+    @('--self-contained', 'false')
+} else {
+    @('--self-contained', 'true', "-p:RuntimeFrameworkVersion=$RuntimeVersion")
+}
 foreach ($project in 'DeepArc.App', 'DeepArc.Cli') {
     $projectFile = Join-Path $root "src/$project/$project.csproj"
-    & dotnet publish $projectFile -c Release -r win-x64 --self-contained true "-p:RuntimeFrameworkVersion=$RuntimeVersion" -o $stage --nologo
+    & dotnet publish $projectFile -c Release -r win-x64 @deployment -o $stage --nologo
     if ($LASTEXITCODE -ne 0) { throw "Publish failed for $project." }
 }
 
@@ -33,8 +39,10 @@ Copy-Item -LiteralPath $license -Destination (Join-Path $licenses '7-Zip.txt')
 $mit = Join-Path $licenses 'SharpCompress-MIT.txt'
 & curl.exe -fsSL --retry 2 -o $mit 'https://raw.githubusercontent.com/adamhathcock/sharpcompress/b6cc95af73950c914e0c6ce7ea3511528ede1121/LICENSE.txt'
 if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve the SharpCompress license.' }
-Copy-Item -LiteralPath (Join-Path $nuget "microsoft.netcore.app.runtime.win-x64/$RuntimeVersion/LICENSE.TXT") -Destination (Join-Path $licenses 'dotnet-LICENSE.txt')
-Copy-Item -LiteralPath (Join-Path $nuget "microsoft.netcore.app.runtime.win-x64/$RuntimeVersion/THIRD-PARTY-NOTICES.TXT") -Destination (Join-Path $licenses 'dotnet-THIRD-PARTY-NOTICES.txt')
+if (-not $Slim) {
+    Copy-Item -LiteralPath (Join-Path $nuget "microsoft.netcore.app.runtime.win-x64/$RuntimeVersion/LICENSE.TXT") -Destination (Join-Path $licenses 'dotnet-LICENSE.txt')
+    Copy-Item -LiteralPath (Join-Path $nuget "microsoft.netcore.app.runtime.win-x64/$RuntimeVersion/THIRD-PARTY-NOTICES.TXT") -Destination (Join-Path $licenses 'dotnet-THIRD-PARTY-NOTICES.txt')
+}
 @'
 SharpCompress source: https://github.com/adamhathcock/sharpcompress/tree/b6cc95af73950c914e0c6ce7ea3511528ede1121
 SharpSevenZip source: https://github.com/JeremyAnsel/SharpSevenZip/tree/f4c16a6a95ace333fa33f38c1d69e44d77812eee
@@ -44,8 +52,8 @@ SharpSevenZip.dll and x64\7z.dll are separate replaceable libraries.
 
 Push-Location $root
 try {
-    $brand = Join-Path $work 'developer-mark.bmp'
-    & python -c "from PIL import Image; import sys; src=Image.open(sys.argv[1]).convert('RGBA'); src.thumbnail((55,55), Image.Resampling.LANCZOS); base=Image.new('RGB',(64,64),'white'); base.paste(src,((64-src.width)//2,(64-src.height)//2),src); base.save(sys.argv[2])" (Join-Path $root 'src/DeepArc.App/Assets/developer-mark.png') $brand
+    $brand = Join-Path $work 'app-icon.bmp'
+    & python -c "from PIL import Image; import sys; src=Image.open(sys.argv[1]).convert('RGBA'); src.thumbnail((55,55), Image.Resampling.LANCZOS); base=Image.new('RGB',(64,64),'white'); base.paste(src,((64-src.width)//2,(64-src.height)//2),src); base.save(sys.argv[2])" (Join-Path $root 'src/DeepArc.App/Assets/app.png') $brand
     if ($LASTEXITCODE -ne 0) { throw 'Could not render the setup branding image.' }
 } finally {
     Pop-Location
@@ -56,20 +64,20 @@ $entries = foreach ($ext in (Get-Content -LiteralPath (Join-Path $PSScriptRoot '
     'Root: HKCU; Subkey: "Software\DeepArc\Capabilities\FileAssociations"; ValueType: string; ValueName: "{0}"; ValueData: "DeepArc.Archive"' -f $ext
     'Root: HKCU; Subkey: "Software\Classes\{0}\OpenWithProgids"; ValueType: string; ValueName: "DeepArc.Archive"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty' -f $ext
     $open = "Software\Classes\SystemFileAssociations\$ext\shell\DeepArc.Open"
-    "Root: HKCU; Subkey: `"$open`"; ValueType: string; ValueData: `"用 DeepArc 打开`"; Flags: uninsdeletekey; Tasks: explorermenu"
+    "Root: HKCU; Subkey: `"$open`"; ValueType: string; ValueData: `"{cm:MenuOpen}`"; Flags: uninsdeletekey; Tasks: explorermenu"
     'Root: HKCU; Subkey: "{0}\command"; ValueType: string; ValueData: """{{app}}\DeepArc.exe"" ""%1"""; Tasks: explorermenu' -f $open
 }
 
 $verbs = @(
-    @('01Zip', '一键打包为 ZIP', '--compress-zip'),
-    @('02SevenZip', '一键打包为 7z', '--compress-7z'),
-    @('03Encrypted', '加密打包…', '--compress-encrypted'),
-    @('04SaveAs', '压缩添加到…', '--compress')
+    @('01Zip', '{cm:MenuZip}', '--compress-zip'),
+    @('02SevenZip', '{cm:Menu7z}', '--compress-7z'),
+    @('03Encrypted', '{cm:MenuEncrypt}', '--compress-encrypted'),
+    @('04SaveAs', '{cm:MenuDestination}', '--compress')
 )
 $entries += foreach ($class in '*', 'Directory', 'Directory\Background') {
     $key = "$class\shell\DeepArc.Compress"
     $argument = if ($class -eq 'Directory\Background') { '%V' } else { '%1' }
-    $caption = if ($argument -eq '%V') { 'DeepArc 压缩当前文件夹' } else { 'DeepArc' }
+    $caption = if ($argument -eq '%V') { '{cm:MenuCurrentFolder}' } else { '{cm:ProductName}' }
     $parent = "Software\Classes\$key"
     "Root: HKCU; Subkey: `"$parent`"; ValueType: none; Flags: uninsdeletekey; Tasks: explorermenu"
     "Root: HKCU; Subkey: `"$parent`"; ValueType: string; ValueName: `"MUIVerb`"; ValueData: `"$caption`"; Tasks: explorermenu"
@@ -91,6 +99,9 @@ $script = Join-Path $PSScriptRoot 'DeepArc.iss'
 # Inno Setup 6 expects a BOM for scripts containing translated messages.
 $buildScript = Join-Path $work 'DeepArc.iss'
 [IO.File]::WriteAllText($buildScript, [IO.File]::ReadAllText($script), [Text.UTF8Encoding]::new($true))
-& $compilerPath "/DVersion=$Version" "/DPayloadPath=$stage" "/DOutputPath=$out" "/DRegistryInclude=$include" "/DChineseMessages=$translation" "/DBrandImage=$brand" "/DAppIcon=$(Join-Path $root 'src/DeepArc.App/app.ico')" $buildScript
+$defines = @()
+if ($Slim) { $defines += '/DSlim=1' }
+& $compilerPath @defines "/DVersion=$Version" "/DPayloadPath=$stage" "/DOutputPath=$out" "/DRegistryInclude=$include" "/DChineseMessages=$translation" "/DBrandImage=$brand" "/DAppIcon=$(Join-Path $root 'src/DeepArc.App/app.ico')" $buildScript
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed.' }
-Get-Item -LiteralPath (Join-Path $out "DeepArc-Setup-$Version-win-x64.exe")
+$suffix = if ($Slim) { '-Slim' } else { '' }
+Get-Item -LiteralPath (Join-Path $out "DeepArc-Setup-$Version-win-x64$suffix.exe")

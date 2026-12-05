@@ -32,11 +32,15 @@ internal static class NameScorer
         "이다는의에를과로한다고에서있지하여되기수등들그저것우리하지압축해제비밀번호파일폴더내용이름";
 
     /// <summary>Characters we expect in a filename. Presence is strong positive evidence.</summary>
-    private static bool IsCommon(char c) =>
-        CommonSimplified.Contains(c) ||
-        CommonTraditional.Contains(c) ||
-        CommonJapanese.Contains(c) ||
-        CommonKorean.Contains(c);
+    private static readonly bool[] CommonCharacters = CreateCommonCharacterTable();
+
+    private static bool[] CreateCommonCharacterTable()
+    {
+        var table = new bool[char.MaxValue + 1];
+        foreach (char character in CommonSimplified + CommonTraditional + CommonJapanese + CommonKorean)
+            table[character] = true;
+        return table;
+    }
 
     /// <summary>Score per character, roughly in [-20, +7]; averaged over the string.</summary>
     public static double Score(string s)
@@ -44,6 +48,7 @@ internal static class NameScorer
         if (string.IsNullOrEmpty(s)) return double.NegativeInfinity;
 
         double total = 0;
+        int common = 0;
 
         foreach (char c in s)
         {
@@ -63,8 +68,11 @@ internal static class NameScorer
                 _ => 0.0,
             };
 
-            if (IsCommon(c))
+            if (CommonCharacters[c])
+            {
                 total += 5.0;                                    // strong positive evidence
+                common++;
+            }
             else if (c is >= '\u4E00' and <= '\u9FFF')
                 total -= 1.5;                                    // obscure ideograph == suspicious
         }
@@ -72,7 +80,7 @@ internal static class NameScorer
         // Also reward the string containing common characters at all: a name that
         // is entirely obscure ideographs is far more likely mojibake than a name
         // that is short but uses everyday words.
-        double coverage = s.Length == 0 ? 0 : s.Count(IsCommon) / (double)s.Length;
+        double coverage = common / (double)s.Length;
         return total / s.Length + coverage * 2.0;
     }
 }

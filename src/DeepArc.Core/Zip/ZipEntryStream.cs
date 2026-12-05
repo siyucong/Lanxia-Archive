@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.IO.Compression;
 
 namespace DeepArc.Core.Zip;
@@ -19,10 +20,10 @@ public static class ZipEntryStream
     public static Stream Open(Stream baseStream, ZipRawEntry entry)
     {
         if (!baseStream.CanSeek)
-            throw new ArgumentException("需要可定位的流。", nameof(baseStream));
+            throw new ArgumentException(T("SeekInput"), nameof(baseStream));
 
         if (!CanReadNatively(entry))
-            throw new NotSupportedException($"条目 {entry.Index} 无法由内置 ZIP 读取器处理 (method={entry.Method}, encrypted={entry.IsEncrypted})。");
+            throw new NotSupportedException(T("ZipEntryUnsupported", entry.Index, entry.Method, entry.IsEncrypted));
 
         baseStream.Position = entry.LocalHeaderOffset;
 
@@ -30,7 +31,7 @@ public static class ZipEntryStream
         ReadExactly(baseStream, local);
 
         if (local[0] != 0x50 || local[1] != 0x4B || local[2] != 0x03 || local[3] != 0x04)
-            throw new InvalidDataException($"条目 {entry.Index} 的本地文件头签名无效。");
+            throw new InvalidDataException(T("ZipLocalSignature", entry.Index));
 
         ushort nameLen = BitConverter.ToUInt16(local[26..]);
         ushort extraLen = BitConverter.ToUInt16(local[28..]);
@@ -39,7 +40,7 @@ public static class ZipEntryStream
         long dataLength = entry.CompressedSize;
 
         if (dataStart + dataLength > baseStream.Length)
-            throw new InvalidDataException($"条目 {entry.Index} 声明的数据超出了文件末尾。");
+            throw new InvalidDataException(T("ZipPastEnd", entry.Index));
 
         var raw = new SubStream(baseStream, dataStart, dataLength);
 
@@ -47,7 +48,7 @@ public static class ZipEntryStream
         {
             0 => raw,
             8 => new DeflateStream(raw, CompressionMode.Decompress, leaveOpen: false),
-            _ => throw new NotSupportedException($"不支持的压缩方法 {entry.Method}。"),
+            _ => throw new NotSupportedException(T("ZipMethod", entry.Method)),
         };
     }
 
@@ -57,7 +58,7 @@ public static class ZipEntryStream
         while (read < buffer.Length)
         {
             int n = stream.Read(buffer[read..]);
-            if (n <= 0) throw new EndOfStreamException("本地文件头被截断。");
+            if (n <= 0) throw new EndOfStreamException(T("ZipLocalTruncated"));
             read += n;
         }
     }
@@ -119,7 +120,7 @@ internal sealed class SubStream : Stream
             _ => throw new ArgumentOutOfRangeException(nameof(origin)),
         };
 
-        if (target < 0 || target > _length) throw new IOException("定位超出条目范围。");
+        if (target < 0 || target > _length) throw new IOException(T("SeekOutside"));
         _position = target;
         return _position;
     }

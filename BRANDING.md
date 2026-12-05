@@ -1,5 +1,5 @@
-# DeepArc 品牌标识
+# 蓝匣压缩 品牌标识
 
 个人开发标识由 siyucong 提供，原标识及其 SVG 重绘保留权利。源码许可证不授予以该标识推广第三方产品或暗示官方背书的权利。
 
-这一标识可以随 DeepArc 的原样分发保留。自行发布的衍生版本可替换 `src/DeepArc.App/Assets/developer-mark.svg`，同时调整压缩包图标 `archive.svg` 中的标记并重新导出资源。
+这一标识可以随蓝匣压缩的原样分发保留。应用图标 `app.svg` 与压缩包图标 `archive.svg` 使用折角文件和直式拉链，配色取自原标识的冰蓝、亮蓝和深蓝。关于窗口使用 `developer-mark-original.png`。自行发布的衍生版本可替换这些图案，再运行 `tools/make-icon.ps1` 重新导出图标资源。

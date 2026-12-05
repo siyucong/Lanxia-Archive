@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using DeepArc.Core.Text;
 
 namespace DeepArc.Core.Archives;
@@ -36,7 +37,7 @@ public sealed class ArchiveEntryInfo
     public string DisplaySize => IsDirectory ? string.Empty : SizeText;
 
     /// <summary>Human-readable size, or "未知" when the container does not store it.</summary>
-    public string SizeText => IsSizeKnown ? FormatSize(Size) : "未知";
+    public string SizeText => IsSizeKnown ? FormatSize(Size) : T("Unknown");
 
     public static string FormatSize(long bytes)
     {
@@ -70,12 +71,12 @@ public sealed class ArchiveInfo : IDisposable
 
     /// <summary>Total size for display, or "未知" when the container does not record it.</summary>
     public string TotalSizeText => HasUnknownSizes
-        ? "未知"
+        ? T("Unknown")
         : ArchiveEntryInfo.FormatSize(TotalUncompressedSize);
 
     public Stream OpenEntry(int index)
     {
-        if (Engine is null) throw new InvalidOperationException("归档未打开。");
+        if (Engine is null) throw new InvalidOperationException(T("ArchiveClosed"));
         return Engine.OpenEntry(index);
     }
 

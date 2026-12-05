@@ -1,0 +1,807 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Product" xml:space="preserve">
+    <value>蓝匣压缩</value>
+  </data>
+  <data name="Associations" xml:space="preserve">
+    <value>文件关联</value>
+  </data>
+  <data name="AssociationsHelp" xml:space="preserve">
+    <value>在 Windows 中选择由 蓝匣压缩 默认打开的格式</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>深色模式</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>浅色模式</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>关于蓝匣压缩</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>原作者 · siyucong</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>打开压缩包</value>
+  </data>
+  <data name="OpenShortcut" xml:space="preserve">
+    <value>打开压缩包（Ctrl+O）</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>新建压缩包</value>
+  </data>
+  <data name="CreateShortcut" xml:space="preserve">
+    <value>新建压缩包（Ctrl+N）</value>
+  </data>
+  <data name="ExtractAll" xml:space="preserve">
+    <value>解压全部</value>
+  </data>
+  <data name="ExtractSelected" xml:space="preserve">
+    <value>解压选中</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>检查完整性</value>
+  </data>
+  <data name="CheckHelp" xml:space="preserve">
+    <value>检查已打开的压缩包。加密包需要填写密码。</value>
+  </data>
+  <data name="FilenameEncoding" xml:space="preserve">
+    <value>文件名编码</value>
+  </data>
+  <data name="EncodingHelp" xml:space="preserve">
+    <value>自动识别有误时可手动指定 ZIP 文件名编码。</value>
+  </data>
+  <data name="CompressionLevel" xml:space="preserve">
+    <value>压缩档位</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="ArchivePassword" xml:space="preserve">
+    <value>压缩包密码</value>
+  </data>
+  <data name="PasswordHelp" xml:space="preserve">
+    <value>用于打开、检查、解压或创建加密压缩包。</value>
+  </data>
+  <data name="DetectedFormat" xml:space="preserve">
+    <value>识别到的归档格式</value>
+  </data>
+  <data name="ParentFolder" xml:space="preserve">
+    <value>↑ 上一级</value>
+  </data>
+  <data name="ParentShortcut" xml:space="preserve">
+    <value>上一级（Alt+↑）</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Modified" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="Risk" xml:space="preserve">
+    <value>可疑特征</value>
+  </data>
+  <data name="ResizePreview" xml:space="preserve">
+    <value>调整文件列表和预览的宽度</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="ZoomFit" xml:space="preserve">
+    <value>适应窗口</value>
+  </data>
+  <data name="ZoomActual" xml:space="preserve">
+    <value>原始大小</value>
+  </data>
+  <data name="SelectPreview" xml:space="preserve">
+    <value>选择一项以查看预览</value>
+  </data>
+  <data name="DropHint" xml:space="preserve">
+    <value>把压缩包拖到这里，或从电脑选择文件。</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="EncryptTitle" xml:space="preserve">
+    <value>蓝匣压缩 · 加密打包</value>
+  </data>
+  <data name="SetPassword" xml:space="preserve">
+    <value>为压缩包设置密码</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="EncryptHelp" xml:space="preserve">
+    <value>7z 会同时加密文件内容和文件名。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="StartCompress" xml:space="preserve">
+    <value>开始打包</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>两次输入的密码不一致。</value>
+  </data>
+  <data name="OneFileOrFolder" xml:space="preserve">
+    <value>请选择一个文件或文件夹。</value>
+  </data>
+  <data name="ShellErrorTitle" xml:space="preserve">
+    <value>蓝匣压缩失败</value>
+  </data>
+  <data name="AssociationFallback" xml:space="preserve">
+    <value>请在 Windows 设置 → 应用 → 默认应用中搜索蓝匣压缩。</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>蓝匣压缩遇到未处理的错误</value>
+  </data>
+  <data name="MissingSelected" xml:space="preserve">
+    <value>找不到所选文件或文件夹。</value>
+  </data>
+  <data name="SelectOnDisk" xml:space="preserve">
+    <value>请选择磁盘中的文件或文件夹。</value>
+  </data>
+  <data name="SaveArchive" xml:space="preserve">
+    <value>保存压缩包</value>
+  </data>
+  <data name="SaveFilter" xml:space="preserve">
+    <value>ZIP 压缩包|*.zip|7-Zip 压缩包|*.7z</value>
+  </data>
+  <data name="ShellSaveFilter" xml:space="preserve">
+    <value>ZIP 压缩包 (*.zip)|*.zip|7-Zip 压缩包 (*.7z)|*.7z</value>
+  </data>
+  <data name="ShellDestination" xml:space="preserve">
+    <value>蓝匣压缩 · 压缩添加到</value>
+  </data>
+  <data name="ShellDestinationHint" xml:space="preserve">
+    <value>为压缩包选择名称、位置和格式。</value>
+  </data>
+  <data name="ShellExtension" xml:space="preserve">
+    <value>请使用 .zip 或 .7z 扩展名。</value>
+  </data>
+  <data name="ShellDifferentName" xml:space="preserve">
+    <value>请为压缩包选择一个不同于原文件的名称。</value>
+  </data>
+  <data name="EncryptedSuffix" xml:space="preserve">
+    <value>（加密）</value>
+  </data>
+  <data name="ShellProgress" xml:space="preserve">
+    <value>蓝匣压缩 · 正在压缩</value>
+  </data>
+  <data name="EnterFolder" xml:space="preserve">
+    <value>双击进入该文件夹</value>
+  </data>
+  <data name="OpenFolderHint" xml:space="preserve">
+    <value>双击进入该文件夹。</value>
+  </data>
+  <data name="ScrollUp" xml:space="preserve">
+    <value>向上滚动</value>
+  </data>
+  <data name="ScrollDown" xml:space="preserve">
+    <value>向下滚动</value>
+  </data>
+  <data name="ScrollLeft" xml:space="preserve">
+    <value>向左滚动</value>
+  </data>
+  <data name="ScrollRight" xml:space="preserve">
+    <value>向右滚动</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>{0} 个项目</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="EncodingAuto" xml:space="preserve">
+    <value>自动识别</value>
+  </data>
+  <data name="SimplifiedChinese" xml:space="preserve">
+    <value>简体中文 (GB18030/GBK)</value>
+  </data>
+  <data name="TraditionalChinese" xml:space="preserve">
+    <value>繁體中文 (Big5)</value>
+  </data>
+  <data name="EncodingJapanese" xml:space="preserve">
+    <value>日本語 (Shift-JIS)</value>
+  </data>
+  <data name="EncodingKorean" xml:space="preserve">
+    <value>한국어 (EUC-KR)</value>
+  </data>
+  <data name="EncodingWestern" xml:space="preserve">
+    <value>西欧 (Windows-1252)</value>
+  </data>
+  <data name="CompressionFast" xml:space="preserve">
+    <value>快速（体积略大）</value>
+  </data>
+  <data name="CompressionNormal" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="CompressionMax" xml:space="preserve">
+    <value>最大压缩（较慢）</value>
+  </data>
+  <data name="RootFolder" xml:space="preserve">
+    <value>根目录</value>
+  </data>
+  <data name="OpenFilter" xml:space="preserve">
+    <value>压缩包|*.zip;*.zipx;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.lzh;*.lha;*.cab;*.iso|所有文件|*.*</value>
+  </data>
+  <data name="TrustedEncoding" xml:space="preserve">
+    <value>{0} (可信)</value>
+  </data>
+  <data name="GuessedEncoding" xml:space="preserve">
+    <value>{0} (推断)</value>
+  </data>
+  <data name="EncodingCandidates" xml:space="preserve">
+    <value>  候选: </value>
+  </data>
+  <data name="FilesCount" xml:space="preserve">
+    <value>{0} 个文件  ·  </value>
+  </data>
+  <data name="FoldersCount" xml:space="preserve">
+    <value>{0} 个文件夹  ·  {1}</value>
+  </data>
+  <data name="FlaggedCount" xml:space="preserve">
+    <value>{0} 个条目有可疑特征</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>已打开压缩包</value>
+  </data>
+  <data name="DetectedEncodingLabel" xml:space="preserve">
+    <value>文件名编码：{0}{1}</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>打开失败: </value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>正在检查 {0} 的完整性…</value>
+  </data>
+  <data name="CheckPassed" xml:space="preserve">
+    <value>完整性检查通过。</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>完整性检查未通过。压缩包可能损坏，或需要正确的密码。</value>
+  </data>
+  <data name="CheckError" xml:space="preserve">
+    <value>无法完成完整性检查：</value>
+  </data>
+  <data name="ExtractDestination" xml:space="preserve">
+    <value>选择解压目标文件夹</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="FolderLabel" xml:space="preserve">
+    <value>文件夹 {0}</value>
+  </data>
+  <data name="ExtractProgress" xml:space="preserve">
+    <value>正在解压 {0}/{1}: {2}</value>
+  </data>
+  <data name="ExtractDone" xml:space="preserve">
+    <value>解压 {0} 完成: 写入 {1}, 跳过 {2}, 失败 {3}  →  {4}</value>
+  </data>
+  <data name="ExtractNotes" xml:space="preserve">
+    <value>   (另有 {0} 条提示: {1})</value>
+  </data>
+  <data name="ExtractFailed" xml:space="preserve">
+    <value>解压失败: </value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>选择要压缩的文件夹</value>
+  </data>
+  <data name="Compressing" xml:space="preserve">
+    <value>正在压缩…</value>
+  </data>
+  <data name="Compressed" xml:space="preserve">
+    <value>压缩完成: {0}   ({1})</value>
+  </data>
+  <data name="CompressFailed" xml:space="preserve">
+    <value>压缩失败: </value>
+  </data>
+  <data name="FolderPreviewTitle" xml:space="preserve">
+    <value>{0}/
+文件夹 · {1} 个文件</value>
+  </data>
+  <data name="FolderPreviewPath" xml:space="preserve">
+    <value>文件夹: {0}
+</value>
+  </data>
+  <data name="FolderPreviewCount" xml:space="preserve">
+    <value>文件数: {0}
+</value>
+  </data>
+  <data name="FolderPreviewSize" xml:space="preserve">
+    <value>总大小: {0}
+
+</value>
+  </data>
+  <data name="PreviewEncoding" xml:space="preserve">
+    <value>   ·   编码: {0}</value>
+  </data>
+  <data name="PreviewTruncated" xml:space="preserve">
+    <value>   ·   已截断显示</value>
+  </data>
+  <data name="NoPreview" xml:space="preserve">
+    <value>无可预览内容。</value>
+  </data>
+  <data name="PreviewError" xml:space="preserve">
+    <value>无法预览: </value>
+  </data>
+  <data name="EncryptedPreview" xml:space="preserve">
+    <value>
+
+该条目已加密，请先在工具栏填写密码。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>重启蓝匣压缩以应用所选语言？</value>
+  </data>
+  <data name="RestartFailed" xml:space="preserve">
+    <value>无法重启蓝匣压缩。请手动关闭后重新打开。</value>
+  </data>
+  <data name="LargeImage" xml:space="preserve">
+    <value>图片过大 ({0})，暂不预览。</value>
+  </data>
+  <data name="EncodingDetected" xml:space="preserve">
+    <value>{0} (检测)</value>
+  </data>
+  <data name="DetectType" xml:space="preserve">
+    <value>文件类型: {0}</value>
+  </data>
+  <data name="DetectSize" xml:space="preserve">
+    <value>大小: {0}</value>
+  </data>
+  <data name="DetectFirstBytes" xml:space="preserve">
+    <value>，以下为前 {0} 字节</value>
+  </data>
+  <data name="HexHeader" xml:space="preserve">
+    <value>偏移(h)   00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F  文本</value>
+  </data>
+  <data name="FallbackGB" xml:space="preserve">
+    <value>GB18030 (回退)</value>
+  </data>
+  <data name="SeekInput" xml:space="preserve">
+    <value>需要可定位的流。</value>
+  </data>
+  <data name="ZipEntryUnsupported" xml:space="preserve">
+    <value>条目 {0} 无法由内置 ZIP 读取器处理 (method={1}, encrypted={2})。</value>
+  </data>
+  <data name="ZipLocalSignature" xml:space="preserve">
+    <value>条目 {0} 的本地文件头签名无效。</value>
+  </data>
+  <data name="ZipPastEnd" xml:space="preserve">
+    <value>条目 {0} 声明的数据超出了文件末尾。</value>
+  </data>
+  <data name="ZipMethod" xml:space="preserve">
+    <value>不支持的压缩方法 {0}。</value>
+  </data>
+  <data name="ZipLocalTruncated" xml:space="preserve">
+    <value>本地文件头被截断。</value>
+  </data>
+  <data name="SeekOutside" xml:space="preserve">
+    <value>定位超出条目范围。</value>
+  </data>
+  <data name="NameSanitized" xml:space="preserve">
+    <value>名称已清理: {0} -&gt; {1}</value>
+  </data>
+  <data name="OutsideDestination" xml:space="preserve">
+    <value>拒绝写入目标目录之外的路径: {0}</value>
+  </data>
+  <data name="EncodingUnrecognized" xml:space="preserve">
+    <value>未识别</value>
+  </data>
+  <data name="Utf8Flag" xml:space="preserve">
+    <value>UTF-8 标志位</value>
+  </data>
+  <data name="UnicodeField" xml:space="preserve">
+    <value>Unicode 扩展字段</value>
+  </data>
+  <data name="FallbackSource" xml:space="preserve">
+    <value>回退 (GB18030)</value>
+  </data>
+  <data name="MissingEocd" xml:space="preserve">
+    <value>找不到 ZIP 中央目录 (EOCD 签名缺失)。</value>
+  </data>
+  <data name="ZipTruncated" xml:space="preserve">
+    <value>ZIP 结构被截断。</value>
+  </data>
+  <data name="SeekOutput" xml:space="preserve">
+    <value>ZIP 写入需要可定位的输出流。</value>
+  </data>
+  <data name="Zip64Entry" xml:space="preserve">
+    <value>条目过大，暂不支持 ZIP64。</value>
+  </data>
+  <data name="Zip64EntryPath" xml:space="preserve">
+    <value>条目过大，暂不支持 ZIP64: {0}</value>
+  </data>
+  <data name="Zip64Archive" xml:space="preserve">
+    <value>归档过大，暂不支持 ZIP64。</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="ArchiveClosed" xml:space="preserve">
+    <value>归档未打开。</value>
+  </data>
+  <data name="UnknownType" xml:space="preserve">
+    <value>未知格式</value>
+  </data>
+  <data name="TypePng" xml:space="preserve">
+    <value>PNG 图片</value>
+  </data>
+  <data name="TypeJpeg" xml:space="preserve">
+    <value>JPEG 图片</value>
+  </data>
+  <data name="TypeGif" xml:space="preserve">
+    <value>GIF 动图/图片</value>
+  </data>
+  <data name="TypeBmp" xml:space="preserve">
+    <value>BMP 位图</value>
+  </data>
+  <data name="TypeWebp" xml:space="preserve">
+    <value>WebP 图片</value>
+  </data>
+  <data name="TypeWav" xml:space="preserve">
+    <value>WAV 音频</value>
+  </data>
+  <data name="TypeAvi" xml:space="preserve">
+    <value>AVI 视频</value>
+  </data>
+  <data name="TypeTiff" xml:space="preserve">
+    <value>TIFF 图片</value>
+  </data>
+  <data name="TypeIco" xml:space="preserve">
+    <value>Windows 图标</value>
+  </data>
+  <data name="TypePsd" xml:space="preserve">
+    <value>Photoshop 文档</value>
+  </data>
+  <data name="TypeMpeg" xml:space="preserve">
+    <value>MPEG 视频</value>
+  </data>
+  <data name="TypeMov" xml:space="preserve">
+    <value>QuickTime 视频</value>
+  </data>
+  <data name="TypeAvif" xml:space="preserve">
+    <value>AVIF 图片</value>
+  </data>
+  <data name="TypeHeic" xml:space="preserve">
+    <value>HEIC 图片</value>
+  </data>
+  <data name="TypeM4a" xml:space="preserve">
+    <value>M4A 音频</value>
+  </data>
+  <data name="TypeMp4" xml:space="preserve">
+    <value>MP4 视频</value>
+  </data>
+  <data name="TypeMkv" xml:space="preserve">
+    <value>Matroska/WebM 视频</value>
+  </data>
+  <data name="TypeMp3" xml:space="preserve">
+    <value>MP3 音频</value>
+  </data>
+  <data name="TypeFlac" xml:space="preserve">
+    <value>FLAC 无损音频</value>
+  </data>
+  <data name="TypeOgg" xml:space="preserve">
+    <value>Ogg 音频</value>
+  </data>
+  <data name="TypePdf" xml:space="preserve">
+    <value>PDF 文档</value>
+  </data>
+  <data name="TypeDoc" xml:space="preserve">
+    <value>Word 文档 (旧版)</value>
+  </data>
+  <data name="TypeXls" xml:space="preserve">
+    <value>Excel 工作簿 (旧版)</value>
+  </data>
+  <data name="TypePpt" xml:space="preserve">
+    <value>PowerPoint 演示文稿 (旧版)</value>
+  </data>
+  <data name="TypeMsi" xml:space="preserve">
+    <value>Windows 安装包</value>
+  </data>
+  <data name="TypeOle" xml:space="preserve">
+    <value>OLE 复合文档</value>
+  </data>
+  <data name="TypeRtf" xml:space="preserve">
+    <value>RTF 富文本文档</value>
+  </data>
+  <data name="TypeDocx" xml:space="preserve">
+    <value>Word 文档 (.docx)</value>
+  </data>
+  <data name="TypeXlsx" xml:space="preserve">
+    <value>Excel 工作簿 (.xlsx)</value>
+  </data>
+  <data name="TypePptx" xml:space="preserve">
+    <value>PowerPoint 演示文稿 (.pptx)</value>
+  </data>
+  <data name="TypeJar" xml:space="preserve">
+    <value>Java JAR 包</value>
+  </data>
+  <data name="TypeEpub" xml:space="preserve">
+    <value>EPUB 电子书</value>
+  </data>
+  <data name="TypeZip" xml:space="preserve">
+    <value>ZIP 压缩包</value>
+  </data>
+  <data name="Type7z" xml:space="preserve">
+    <value>7-Zip 压缩包</value>
+  </data>
+  <data name="TypeRar" xml:space="preserve">
+    <value>RAR 压缩包</value>
+  </data>
+  <data name="TypeGzip" xml:space="preserve">
+    <value>GZip 压缩流</value>
+  </data>
+  <data name="TypeBzip" xml:space="preserve">
+    <value>BZip2 压缩流</value>
+  </data>
+  <data name="TypeXz" xml:space="preserve">
+    <value>XZ 压缩流</value>
+  </data>
+  <data name="TypeZstd" xml:space="preserve">
+    <value>Zstandard 压缩流</value>
+  </data>
+  <data name="TypeCab" xml:space="preserve">
+    <value>CAB 压缩包</value>
+  </data>
+  <data name="TypeLzh" xml:space="preserve">
+    <value>LHA/LZH 压缩包</value>
+  </data>
+  <data name="TypeTar" xml:space="preserve">
+    <value>TAR 归档</value>
+  </data>
+  <data name="TypeExe" xml:space="preserve">
+    <value>Windows 可执行文件</value>
+  </data>
+  <data name="TypeElf" xml:space="preserve">
+    <value>Linux 可执行文件</value>
+  </data>
+  <data name="TypeLink" xml:space="preserve">
+    <value>Windows 快捷方式</value>
+  </data>
+  <data name="TypeClass" xml:space="preserve">
+    <value>Java 字节码</value>
+  </data>
+  <data name="TypeWasm" xml:space="preserve">
+    <value>WebAssembly 模块</value>
+  </data>
+  <data name="TypeChm" xml:space="preserve">
+    <value>Windows 帮助文件</value>
+  </data>
+  <data name="TypeDb" xml:space="preserve">
+    <value>SQLite 数据库</value>
+  </data>
+  <data name="TypeOtf" xml:space="preserve">
+    <value>OpenType 字体</value>
+  </data>
+  <data name="TypeWoff" xml:space="preserve">
+    <value>WOFF 网页字体</value>
+  </data>
+  <data name="TypeWoff2" xml:space="preserve">
+    <value>WOFF2 网页字体</value>
+  </data>
+  <data name="TypeTorrent" xml:space="preserve">
+    <value>BitTorrent 种子</value>
+  </data>
+  <data name="TypeTxt" xml:space="preserve">
+    <value>文本文件</value>
+  </data>
+  <data name="InconsistentZip" xml:space="preserve">
+    <value>ZIP 条目数与 7z.dll 报告的不一致 ({0} vs {1})，无法安全回退解压。</value>
+  </data>
+  <data name="NoEntryStream" xml:space="preserve">
+    <value>条目 {0} 不支持流式读取。</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>找不到文件。</value>
+  </data>
+  <data name="EncodingUncertain" xml:space="preserve">
+    <value>文件名编码判定把握不大，建议在“文件名编码”中手动确认。</value>
+  </data>
+  <data name="EncodingNative" xml:space="preserve">
+    <value>UTF-8 (格式原生)</value>
+  </data>
+  <data name="EncodingSystem" xml:space="preserve">
+    <value>系统代码页 (可能不可靠)</value>
+  </data>
+  <data name="EncodingSystemNote" xml:space="preserve">
+    <value>该格式的条目名由读取库按系统代码页解码，非 UTF-8 名称可能显示为乱码。</value>
+  </data>
+  <data name="EncodingSevenZip" xml:space="preserve">
+    <value>7z.dll (系统代码页)</value>
+  </data>
+  <data name="EncodingSevenZipNote" xml:space="preserve">
+    <value>该格式由 7z.dll 处理；7z.dll 不做编码识别，非 UTF-8 名称可能显示为乱码。</value>
+  </data>
+  <data name="ArchiveOpenError" xml:space="preserve">
+    <value>无法打开归档。
+托管读取器: {0}
+7z.dll: {1}</value>
+  </data>
+  <data name="ReaderDecoded" xml:space="preserve">
+    <value>读取库解码</value>
+  </data>
+  <data name="InferredFromName" xml:space="preserve">
+    <value>由压缩包名推导</value>
+  </data>
+  <data name="CreateDirectoryFailed" xml:space="preserve">
+    <value>创建目录失败 {0}: {1}</value>
+  </data>
+  <data name="UnsafePath" xml:space="preserve">
+    <value>已跳过不安全的路径: {0}</value>
+  </data>
+  <data name="ExtractEntryFailed" xml:space="preserve">
+    <value>解压失败 {0}: {1}</value>
+  </data>
+  <data name="NoFilesToCompress" xml:space="preserve">
+    <value>没有可压缩的文件。</value>
+  </data>
+  <data name="UnsupportedCreate" xml:space="preserve">
+    <value>暂不支持创建 {0} 格式。</value>
+  </data>
+  <data name="RiskBidi" xml:space="preserve">
+    <value>名称含双向文本控制符 (可伪装扩展名)</value>
+  </data>
+  <data name="RiskTraversal" xml:space="preserve">
+    <value>路径包含 .. (目录穿越尝试)</value>
+  </data>
+  <data name="RiskExtension" xml:space="preserve">
+    <value>双扩展名 ({0}{1})</value>
+  </data>
+  <data name="RiskExecutable" xml:space="preserve">
+    <value>可执行文件</value>
+  </data>
+  <data name="RiskScript" xml:space="preserve">
+    <value>脚本文件</value>
+  </data>
+  <data name="RiskOffice" xml:space="preserve">
+    <value>含宏的 Office 文档</value>
+  </data>
+  <data name="RiskRatio" xml:space="preserve">
+    <value>压缩比异常 ({0:N0}:1)</value>
+  </data>
+  <data name="CliUnknownVerb" xml:space="preserve">
+    <value>未知命令: {0}</value>
+  </data>
+  <data name="CliListUsage" xml:space="preserve">
+    <value>用法: darc l &lt;压缩包&gt;</value>
+  </data>
+  <data name="CliFile" xml:space="preserve">
+    <value>文件: {0}</value>
+  </data>
+  <data name="CliFormat" xml:space="preserve">
+    <value>格式: {0}</value>
+  </data>
+  <data name="CliEncoding" xml:space="preserve">
+    <value>文件名编码: {0}</value>
+  </data>
+  <data name="CliTrusted" xml:space="preserve">
+    <value> (来自压缩包自身标记)</value>
+  </data>
+  <data name="CliEstimated" xml:space="preserve">
+    <value> (推断)</value>
+  </data>
+  <data name="CliCandidates" xml:space="preserve">
+    <value>候选: </value>
+  </data>
+  <data name="CliNote" xml:space="preserve">
+    <value>提示: {0}</value>
+  </data>
+  <data name="CliNameSource" xml:space="preserve">
+    <value>名称来源</value>
+  </data>
+  <data name="CliDirectory" xml:space="preserve">
+    <value>&lt;目录&gt;</value>
+  </data>
+  <data name="CliEncrypted" xml:space="preserve">
+    <value>  [加密]</value>
+  </data>
+  <data name="CliSummary" xml:space="preserve">
+    <value>共 {0} 个文件, {1} 个文件夹, 解压后 {2}</value>
+  </data>
+  <data name="CliExtractUsage" xml:space="preserve">
+    <value>用法: darc x &lt;压缩包&gt; &lt;目标目录&gt;</value>
+  </data>
+  <data name="CliExtractEncoding" xml:space="preserve">
+    <value>格式 {0} · 文件名编码 {1}</value>
+  </data>
+  <data name="CliExtractReport" xml:space="preserve">
+    <value>写入 {0}, 跳过 {1}, 失败 {2}</value>
+  </data>
+  <data name="CliTestUsage" xml:space="preserve">
+    <value>用法: darc t &lt;压缩包&gt; [--password &lt;密码&gt;]</value>
+  </data>
+  <data name="CliCreateUsage" xml:space="preserve">
+    <value>用法: darc a &lt;输出包&gt; &lt;输入...&gt; [--format zip|7z] [--password &lt;密码&gt;]</value>
+  </data>
+  <data name="CliMissingPassword" xml:space="preserve">
+    <value>--password 缺少值</value>
+  </data>
+  <data name="CliLevel" xml:space="preserve">
+    <value>--level 需要 0-9</value>
+  </data>
+  <data name="CliThreads" xml:space="preserve">
+    <value>--threads 需要一个整数</value>
+  </data>
+  <data name="CliMissingFormat" xml:space="preserve">
+    <value>--format 缺少值</value>
+  </data>
+  <data name="CliFormatUnsupported" xml:space="preserve">
+    <value>不支持的格式: {0}</value>
+  </data>
+  <data name="CliNoInput" xml:space="preserve">
+    <value>没有输入文件</value>
+  </data>
+  <data name="CliConflict" xml:space="preserve">
+    <value>输出扩展名表示 {0}，但 --format 指定了 {1}。请统一二者。</value>
+  </data>
+  <data name="CliCreated" xml:space="preserve">
+    <value>已创建 {0}  ({1})</value>
+  </data>
+  <data name="CliEncryptedOutput" xml:space="preserve">
+    <value>  [已加密]</value>
+  </data>
+  <data name="CliUnsupportedExtension" xml:space="preserve">
+    <value>不支持创建 '{0}' 格式。蓝匣压缩可创建 ZIP 和 7-Zip 压缩包。</value>
+  </data>
+  <data name="CliMissingEncoding" xml:space="preserve">
+    <value>--encoding 缺少值</value>
+  </data>
+  <data name="CliError" xml:space="preserve">
+    <value>错误: </value>
+  </data>
+  <data name="CliLanguageUsage" xml:space="preserve">
+    <value>用法: darc --lang zh-CN|en-US|ja-JP &lt;命令&gt;</value>
+  </data>
+  <data name="CliHelp" xml:space="preserve">
+    <value>darc - 蓝匣压缩命令行
+
+  darc l &lt;压缩包&gt; [--encoding &lt;编码&gt;] [--password &lt;密码&gt;]
+      列出条目及文件名编码
+  darc x &lt;压缩包&gt; &lt;目标目录&gt; [--encoding &lt;编码&gt;] [--password &lt;密码&gt;]
+      解压，可用 --encoding 指定文件名编码
+  darc t &lt;压缩包&gt; [--password &lt;密码&gt;]
+      检查完整性
+  darc a &lt;输出包&gt; &lt;输入...&gt; [--format zip|7z] [--password &lt;密码&gt;] [--level 0-9] [--threads N]
+      创建压缩包。ZIP 支持并行压缩。
+
+编码: utf-8 | gb18030 | big5 | shift_jis | euc-kr | windows-1252
+语言: 在命令前加 --lang zh-CN、--lang en-US 或 --lang ja-JP</value>
+  </data>
+</root>

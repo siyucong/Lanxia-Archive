@@ -7,6 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <AssemblyName>DeepArc</AssemblyName>
+    <Product>蓝匣压缩</Product>
     <RootNamespace>DeepArc.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
@@ -17,7 +18,8 @@
     <!-- also embed as a resource so the WPF window/taskbar can use it directly -->
     <Resource Include="app.ico" />
     <Resource Include="Assets\archive.png" />
-    <Resource Include="Assets\developer-mark.png" />
+    <Resource Include="Assets\developer-mark-original.png" />
+    <Resource Include="Assets\app.png" />
     <None Update="archive.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 

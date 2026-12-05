@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 namespace DeepArc.Core.Archives;
 
 /// <summary>
@@ -61,11 +62,11 @@ public static class RiskHints
 
         // Right-to-left override: makes "photo_gnp.exe" render as "photo_exe.png".
         if (name.IndexOfAny(BidiControls) >= 0)
-            return "名称含双向文本控制符 (可伪装扩展名)";
+            return T("RiskBidi");
 
         // Path traversal: the extractor will refuse it, but the user should know.
         if (name.Replace('/', '\\').Split('\\').Any(s => s == ".."))
-            return "路径包含 .. (目录穿越尝试)";
+            return T("RiskTraversal");
 
         string fileName = Path.GetFileName(name);
         string extension = Path.GetExtension(fileName);
@@ -76,23 +77,23 @@ public static class RiskHints
             string withoutLast = Path.GetFileNameWithoutExtension(fileName);
             string earlier = Path.GetExtension(withoutLast);
             if (DocumentExtensions.Contains(earlier))
-                return $"双扩展名 ({earlier}{extension})";
+                return T("RiskExtension", earlier, extension);
 
             if (ExecutableExtensions.Contains(extension))
-                return "可执行文件";
+                return T("RiskExecutable");
 
-            return "脚本文件";
+            return T("RiskScript");
         }
 
         if (MacroExtensions.Contains(extension))
-            return "含宏的 Office 文档";
+            return T("RiskOffice");
 
         // Expansion ratio, using the sizes declared in the archive header.
         if (entry.CompressedSize > 0 && entry.Size > 0)
         {
             double ratio = entry.Size / (double)entry.CompressedSize;
             if (ratio >= SuspiciousRatio)
-                return $"压缩比异常 ({ratio:N0}:1)";
+                return T("RiskRatio", ratio);
         }
 
         return null;

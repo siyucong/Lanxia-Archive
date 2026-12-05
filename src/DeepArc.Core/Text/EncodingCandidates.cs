@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Text;
 
 namespace DeepArc.Core.Text;
@@ -17,14 +18,14 @@ public static class EncodingCandidates
 {
     public static readonly EncodingCandidate Utf8 = new("utf-8", "UTF-8", "Unicode");
 
-    public static readonly IReadOnlyList<EncodingCandidate> All =
+    public static IReadOnlyList<EncodingCandidate> All =>
     [
         Utf8,
-        new("gb18030", "简体中文 (GB18030/GBK)", "Chinese"),
-        new("big5", "繁體中文 (Big5)", "Chinese"),
-        new("shift_jis", "日本語 (Shift-JIS)", "Japanese"),
-        new("euc-kr", "한국어 (EUC-KR)", "Korean"),
-        new("windows-1252", "西欧 (Windows-1252)", "Western"),
+        new("gb18030", T("SimplifiedChinese"), "Chinese"),
+        new("big5", T("TraditionalChinese"), "Chinese"),
+        new("shift_jis", T("EncodingJapanese"), "Japanese"),
+        new("euc-kr", T("EncodingKorean"), "Korean"),
+        new("windows-1252", T("EncodingWestern"), "Western"),
     ];
 
     private static readonly Dictionary<string, Encoding> StrictCache = new(StringComparer.OrdinalIgnoreCase);

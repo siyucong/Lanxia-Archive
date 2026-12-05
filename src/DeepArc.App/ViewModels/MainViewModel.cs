@@ -1,4 +1,8 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -30,7 +34,7 @@ public sealed class EntryRow : ViewModelBase
 
         if (isFolder)
         {
-            _typeText = "文件夹";
+            _typeText = T("Folder");
             TypeKnown = true;
         }
     }
@@ -97,12 +101,12 @@ public sealed class EntryRow : ViewModelBase
 
     /// <summary>Size column: a folder reports how many files are underneath it.</summary>
     public string Size => IsFolder
-        ? $"{FolderFileCount} 个项目"
+        ? T("ItemCount", FolderFileCount)
         : Info!.SizeText;
 
     public string Modified => (IsFolder ? null : Info!.LastModified)?.ToString("yyyy-MM-dd HH:mm") ?? string.Empty;
 
-    public string Encrypted => !IsFolder && Info!.IsEncrypted ? "是" : string.Empty;
+    public string Encrypted => !IsFolder && Info!.IsEncrypted ? T("Yes") : string.Empty;
     public string NameSource => IsFolder ? string.Empty : Info!.NameSource;
     public bool NameGuessed => !IsFolder && !Info!.NameIsTrustworthy;
     public string Risk => IsFolder ? string.Empty : Info!.RiskNote ?? string.Empty;
@@ -129,13 +133,17 @@ public sealed class MainViewModel : ViewModelBase
     private readonly ArchiveService _service = new();
 
     private ArchiveInfo? _archive;
-    private IReadOnlyList<ArchiveEntryInfo> _allEntries = [];
+    private readonly ArchivePathIndex _paths = new();
+    private readonly FileRows _rows = new();
+    private readonly Lock _archiveIo = new();
 
     /// <summary>Files and bytes underneath each folder path, for the folder rows.</summary>
     private readonly Dictionary<string, (int Files, long Size)> _folderStats = new(StringComparer.Ordinal);
 
     /// <summary>Type and icon results per entry index, owned by the UI thread.</summary>
+    private const int InspectionCacheLimit = 2048;
     private readonly Dictionary<int, (FileTypeInfo Type, ImageSource? Image)> _inspectionCache = new();
+    private readonly Queue<int> _inspectionOrder = new();
 
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private CancellationTokenSource? _detectionCts;
@@ -149,12 +157,15 @@ public sealed class MainViewModel : ViewModelBase
     private EncodingChoice _selectedEncoding;
     private LevelChoice _selectedLevel;
     private string _currentPath = string.Empty;
-    private string _status = "就绪。打开一个压缩包，或把文件拖进窗口。";
-    private string _archiveHeader = "未打开文件";
+    private string _status = T("Ready");
+    private string _archiveName = string.Empty;
+    private string _archiveSummary = string.Empty;
+    private string _archiveFormat = string.Empty;
     private string _detectedEncoding = "-";
+    private string _encodingDetails = string.Empty;
     private string? _previewText;
     private BitmapImage? _previewImage;
-    private string _previewHeader = "选择左侧的一个文件以预览";
+    private string _previewHeader = T("Preview");
     private bool _isBusy;
     private double _previewZoom = 1.0;
 
@@ -162,22 +173,22 @@ public sealed class MainViewModel : ViewModelBase
     {
         EncodingChoices =
         [
-            new(null, "自动识别"),
+            new(null, T("EncodingAuto")),
             new("utf-8", "UTF-8"),
-            new("gb18030", "简体中文 (GB18030/GBK)"),
-            new("big5", "繁體中文 (Big5)"),
-            new("shift_jis", "日本語 (Shift-JIS)"),
-            new("euc-kr", "한국어 (EUC-KR)"),
-            new("windows-1252", "西欧 (Windows-1252)"),
+            new("gb18030", T("SimplifiedChinese")),
+            new("big5", T("TraditionalChinese")),
+            new("shift_jis", T("EncodingJapanese")),
+            new("euc-kr", T("EncodingKorean")),
+            new("windows-1252", T("EncodingWestern")),
         ];
 
         _selectedEncoding = EncodingChoices[0];
 
         LevelChoices =
         [
-            new(1, "快速（体积略大）"),
-            new(5, "标准"),
-            new(9, "最大压缩（较慢）"),
+            new(1, T("CompressionFast")),
+            new(5, T("CompressionNormal")),
+            new(9, T("CompressionMax")),
         ];
 
         _selectedLevel = LevelChoices[1];
@@ -198,7 +209,7 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     /// <summary>Rows of the folder currently being viewed - not the whole archive.</summary>
-    public ObservableCollection<EntryRow> Entries { get; } = [];
+    public ObservableCollection<EntryRow> Entries => _rows;
 
     public ObservableCollection<BreadcrumbItem> Breadcrumbs { get; } = [];
 
@@ -269,10 +280,27 @@ public sealed class MainViewModel : ViewModelBase
         ? string.Empty
         : "/" + _currentPath.TrimEnd('/');
 
-    public string ArchiveHeader
+    public string ArchiveName
     {
-        get => _archiveHeader;
-        private set => Set(ref _archiveHeader, value);
+        get => _archiveName;
+        private set
+        {
+            if (Set(ref _archiveName, value)) OnPropertyChanged(nameof(HasArchive));
+        }
+    }
+
+    public bool HasArchive => ArchiveName.Length > 0;
+
+    public string ArchiveSummary
+    {
+        get => _archiveSummary;
+        private set => Set(ref _archiveSummary, value);
+    }
+
+    public string ArchiveFormat
+    {
+        get => _archiveFormat;
+        private set => Set(ref _archiveFormat, value);
     }
 
     public string DetectedEncoding
@@ -281,16 +309,37 @@ public sealed class MainViewModel : ViewModelBase
         private set => Set(ref _detectedEncoding, value);
     }
 
+    public string EncodingDetails
+    {
+        get => _encodingDetails;
+        private set => Set(ref _encodingDetails, value);
+    }
+
     public string Status
     {
         get => _status;
         private set => Set(ref _status, value);
     }
 
-    public string PreviewHeader
+    private string PreviewHeader
     {
         get => _previewHeader;
-        private set => Set(ref _previewHeader, value);
+        set
+        {
+            if (!Set(ref _previewHeader, value)) return;
+            OnPropertyChanged(nameof(PreviewTitle));
+            OnPropertyChanged(nameof(PreviewMetadata));
+        }
+    }
+
+    public string PreviewTitle => PreviewHeader.Split('\n', 2)[0];
+    public string PreviewMetadata
+    {
+        get
+        {
+            int separator = PreviewHeader.IndexOf('\n');
+            return separator < 0 ? string.Empty : PreviewHeader[(separator + 1)..];
+        }
     }
 
     public string? PreviewText
@@ -348,6 +397,10 @@ public sealed class MainViewModel : ViewModelBase
 
     public bool IsIdle => !IsBusy;
 
+    public string? ArchivePath => _archive?.Path;
+
+    public bool IsWritingArchive { get; private set; }
+
     public bool IsBusy
     {
         get => _isBusy;
@@ -374,19 +427,18 @@ public sealed class MainViewModel : ViewModelBase
     /// </summary>
     private void RebuildList()
     {
-        Entries.Clear();
-
-        if (_archive is null) return;
+        _detectionCts?.Cancel();
+        if (_archive is null)
+        {
+            Entries.Clear();
+            return;
+        }
 
         var folders = new SortedDictionary<string, string>(StringComparer.Ordinal);   // name -> full path
         var files = new List<(string FullPath, string DisplayName, ArchiveEntryInfo Info)>();
 
-        foreach (var entry in _allEntries)
+        foreach (var (path, entry) in _paths.Under(_currentPath))
         {
-            string path = entry.Name.Replace('\\', '/');
-            if (path.Length == 0) continue;
-            if (!path.StartsWith(_currentPath, StringComparison.Ordinal)) continue;
-
             string rest = path[_currentPath.Length..];
             if (rest.Length == 0) continue;
 
@@ -408,15 +460,17 @@ public sealed class MainViewModel : ViewModelBase
             folders.TryAdd(segment, _currentPath + segment + "/");
         }
 
+        var rows = new List<EntryRow>(folders.Count + files.Count);
         foreach (var (name, fullPath) in folders)
         {
             var stats = _folderStats.TryGetValue(fullPath, out var s) ? s : (Files: 0, Size: 0L);
-            Entries.Add(EntryRow.ForFolder(name, fullPath, stats.Files, stats.Size));
+            rows.Add(EntryRow.ForFolder(name, fullPath, stats.Files, stats.Size));
         }
 
         foreach (var (fullPath, displayName, info) in files.OrderBy(f => f.DisplayName, StringComparer.Ordinal))
-            Entries.Add(EntryRow.ForEntry(info, fullPath, displayName));
+            rows.Add(EntryRow.ForEntry(info, fullPath, displayName));
 
+        _rows.ReplaceAll(rows);
         RebuildBreadcrumbs();
 
         SelectedEntry = Entries.FirstOrDefault(r => !r.IsFolder) ?? Entries.FirstOrDefault();
@@ -424,98 +478,112 @@ public sealed class MainViewModel : ViewModelBase
         BeginInspection();
     }
 
-    /// <summary>
-    /// Identifies every file in the current folder and decodes thumbnails for the images.
-    ///
-    /// Deliberately SERIAL: the archive engines hand out streams over one shared underlying
-    /// file handle (ZipEngine seeks a single FileStream), so concurrent OpenEntry calls would
-    /// seek each other's position and read the wrong bytes. Type detection is a 64 KB read
-    /// per entry, which is fast enough to do one at a time.
-    /// </summary>
     private void BeginInspection()
     {
-        _detectionCts?.Cancel();
-        var cts = new CancellationTokenSource();
-        _detectionCts = cts;
+        _detectionCts?.Dispose();
+        var cancellation = new CancellationTokenSource();
+        _detectionCts = cancellation;
 
-        var rows = Entries.Where(r => !r.IsFolder && r.Info is not null).ToList();
-        if (rows.Count == 0) return;
-
-        // Anything already identified is applied immediately, without touching the archive.
-        foreach (var row in rows)
+        var pending = new List<EntryRow>();
+        foreach (var row in Entries)
         {
-            if (_inspectionCache.TryGetValue(row.Info!.Index, out var cached))
+            if (row.Info is null || row.IsFolder) continue;
+            if (_inspectionCache.TryGetValue(row.Info.Index, out var cached))
                 row.ApplyDetection(cached.Type, cached.Image);
+            else
+                pending.Add(row);
         }
-
-        var pending = rows.Where(r => !r.TypeKnown).ToList();
         if (pending.Count == 0) return;
 
-        var token = cts.Token;
-
-        Task.Run(() =>
+        var token = cancellation.Token;
+        var archive = _archive!;
+        _ = Task.Run(() =>
         {
+            var buffer = new byte[FileTypeDetector.RecommendedHeadBytes];
+            var unknownType = FileTypeInfo.Unknown;
+            var batch = new List<(EntryRow Row, FileTypeInfo Type, ImageSource? Image)>(32);
+            long lastUpdate = Stopwatch.GetTimestamp();
+
+            void ApplyBatch()
+            {
+                _dispatcher.Invoke(() =>
+                {
+                    if (token.IsCancellationRequested) return;
+                    foreach (var (row, type, image) in batch)
+                    {
+                        var index = row.Info!.Index;
+                        if (_inspectionCache.TryAdd(index, (type, image)))
+                        {
+                            _inspectionOrder.Enqueue(index);
+                            if (_inspectionOrder.Count > InspectionCacheLimit)
+                                _inspectionCache.Remove(_inspectionOrder.Dequeue());
+                        }
+                        row.ApplyDetection(type, image);
+                    }
+                }, DispatcherPriority.Background);
+                batch.Clear();
+                lastUpdate = Stopwatch.GetTimestamp();
+            }
+
             foreach (var row in pending)
             {
-                if (token.IsCancellationRequested || _archive is null) return;
-
+                if (token.IsCancellationRequested) return;
                 var entry = row.Info!;
-                FileTypeInfo type = FileTypeInfo.Unknown;
+                var type = unknownType;
                 BitmapImage? thumbnail = null;
 
                 try
                 {
-                    byte[] head;
-                    using (var stream = _archive.OpenEntry(entry.Index))
-                        head = ReadHead(stream, FileTypeDetector.RecommendedHeadBytes);
-
-                    type = PreviewService.DetectType(entry.Name, head);
-
-                    if (type.Category == FileCategory.Image && entry.Size <= ThumbnailSizeLimit)
+                    byte[]? imageBytes = null;
+                    // Several backends share a seek cursor. Release it before decoding
+                    // images or asking the UI dispatcher to apply results.
+                    lock (_archiveIo)
                     {
-                        using var stream = _archive.OpenEntry(entry.Index);
-                        var preview = PreviewService.Create(entry.Name, stream, entry.Size);
-                        if (preview.ImageBytes is { } bytes)
-                            thumbnail = DecodeThumbnail(bytes, type.ImageHeight > type.ImageWidth);
+                        if (token.IsCancellationRequested) return;
+                        int count;
+                        using (var stream = archive.OpenEntry(entry.Index))
+                            count = stream.ReadAtLeast(buffer, buffer.Length, throwOnEndOfStream: false);
+                        type = PreviewService.DetectType(entry.Name, buffer.AsSpan(0, count));
+
+                        if (type.Category == FileCategory.Image && entry.Size <= ThumbnailSizeLimit)
+                        {
+                            using var stream = archive.OpenEntry(entry.Index);
+                            imageBytes = PreviewService.Create(entry.Name, stream, entry.Size).ImageBytes;
+                        }
                     }
+                    if (imageBytes is not null)
+                        thumbnail = DecodeThumbnail(imageBytes, type.ImageHeight > type.ImageWidth);
                 }
                 catch
                 {
-                    // an unreadable entry simply stays "未知格式"
+                    // An unreadable entry stays unknown.
                 }
 
                 if (token.IsCancellationRequested) return;
-
-                ImageSource? image = thumbnail;
-                image ??= EntryIcons.IsArchive(entry.Name, type.Category)
+                ImageSource? image = thumbnail ?? (EntryIcons.IsArchive(entry.Name, type.Category)
                     ? EntryIcons.Archive
-                    : WindowsFileIcons.ForFile(entry.Name, type.Extension);
-                _dispatcher.Invoke(() =>
-                {
-                    if (!token.IsCancellationRequested)
-                    {
-                        _inspectionCache[entry.Index] = (type, image);
-                        row.ApplyDetection(type, image);
-                    }
-                }, DispatcherPriority.Background);
+                    : WindowsFileIcons.ForFile(entry.Name, type.Extension));
+                batch.Add((row, type, image));
+                if (batch.Count == 32 || Stopwatch.GetElapsedTime(lastUpdate).TotalMilliseconds >= 30)
+                    ApplyBatch();
             }
+
+            if (batch.Count > 0 && !token.IsCancellationRequested)
+                ApplyBatch();
         }, token);
     }
 
-    private static byte[] ReadHead(Stream stream, int maxBytes)
+    private sealed class FileRows : ObservableCollection<EntryRow>
     {
-        var buffer = new byte[maxBytes];
-        int total = 0;
-
-        while (total < maxBytes)
+        public void ReplaceAll(IEnumerable<EntryRow> rows)
         {
-            int read = stream.Read(buffer, total, maxBytes - total);
-            if (read <= 0) break;
-            total += read;
+            CheckReentrancy();
+            Items.Clear();
+            foreach (var row in rows) Items.Add(row);
+            OnPropertyChanged(new PropertyChangedEventArgs(nameof(Count)));
+            OnPropertyChanged(new PropertyChangedEventArgs("Item[]"));
+            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
         }
-
-        if (total == buffer.Length) return buffer;
-        return buffer[..total];
     }
 
     /// <summary>Decodes a small, frozen thumbnail that can safely cross threads.</summary>
@@ -547,7 +615,7 @@ public sealed class MainViewModel : ViewModelBase
         Breadcrumbs.Clear();
 
         string archiveName = _archive is null ? string.Empty : Path.GetFileName(_archive.Path);
-        Breadcrumbs.Add(new BreadcrumbItem(string.IsNullOrEmpty(archiveName) ? "根目录" : archiveName, string.Empty));
+        Breadcrumbs.Add(new BreadcrumbItem(string.IsNullOrEmpty(archiveName) ? T("RootFolder") : archiveName, string.Empty));
 
         if (_currentPath.Length == 0) return;
 
@@ -597,8 +665,8 @@ public sealed class MainViewModel : ViewModelBase
         {
             var dialog = new OpenFileDialog
             {
-                Title = "打开压缩包",
-                Filter = "压缩包|*.zip;*.zipx;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.lzh;*.lha;*.cab;*.iso|所有文件|*.*",
+                Title = T("Open"),
+                Filter = T("OpenFilter"),
             };
             if (dialog.ShowDialog() != true) return;
             path = dialog.FileName;
@@ -612,47 +680,49 @@ public sealed class MainViewModel : ViewModelBase
         IsBusy = true;
         try
         {
-            _archive?.Dispose();
+            _detectionCts?.Cancel();
+            lock (_archiveIo) _archive?.Dispose();
             _archive = null;
-            _allEntries = [];
+            _paths.Clear();
             _folderStats.Clear();
             _inspectionCache.Clear();
-            _detectionCts?.Cancel();
+            _inspectionOrder.Clear();
             Entries.Clear();
             ClearPreview();
 
             _archive = _service.Open(path, _selectedEncoding.Codec, Password);
-            _allEntries = _archive.Entries;
+            _paths.Build(_archive.Entries);
             BuildFolderStats();
 
             string codec = _archive.Encoding.DisplayName;
-            DetectedEncoding = _archive.Encoding.Trusted ? $"{codec} (可信)" : $"{codec} (推断)";
+            DetectedEncoding = _archive.Encoding.Trusted ? T("TrustedEncoding", codec) : T("GuessedEncoding", codec);
 
             var scores = _archive.Encoding.Scores;
             string ranking = scores.Count > 1
-                ? "  候选: " + string.Join(" / ", scores.Take(3).Select(s => $"{s.DisplayName} {s.Score:0.0}"))
+                ? T("EncodingCandidates") + string.Join(" / ", scores.Take(3).Select(s => $"{s.DisplayName} {s.Score:0.0}"))
                 : string.Empty;
 
             int folderCount = _folderStats.Count;
-            ArchiveHeader = $"{Path.GetFileName(path)}   [{_archive.KindDisplay}]   " +
-                            $"{_archive.Entries.Count(e => !e.IsDirectory)} 个文件, " +
-                            $"{folderCount} 个文件夹, " +
-                            $"{_archive.TotalSizeText}";
+            ArchiveFormat = _archive.KindDisplay;
+            ArchiveSummary = T("FilesCount", _archive.Entries.Count(e => !e.IsDirectory)) +
+                             T("FoldersCount", folderCount, _archive.TotalSizeText);
+            ArchiveName = Path.GetFileName(path);
 
             int flagged = _archive.Entries.Count(e => e.RiskNote is not null);
-            string risk = flagged > 0 ? $"   ⚠ {flagged} 个条目有可疑特征" : string.Empty;
-
-            Status = $"{_archive.KindDisplay} · 文件名编码: {DetectedEncoding}{ranking}{risk}" +
-                     (_archive.Note is { } note ? $"   ({note})" : string.Empty);
+            Status = flagged > 0
+                ? T("FlaggedCount", flagged)
+                : _archive.Note ?? T("Opened");
+            EncodingDetails = T("DetectedEncodingLabel", DetectedEncoding, ranking) +
+                              (_archive.Note is { } note ? $"\n{note}" : string.Empty);
 
             NavigateTo(string.Empty);
         }
         catch (Exception ex)
         {
-            Status = "打开失败: " + ex.Message;
-            ArchiveHeader = "未打开文件";
+            Status = T("OpenFailed") + ex.Message;
+            ArchiveName = string.Empty;
             DetectedEncoding = "-";
-            _allEntries = [];
+            _paths.Clear();
             Entries.Clear();
         }
         finally
@@ -667,19 +737,20 @@ public sealed class MainViewModel : ViewModelBase
     /// </summary>
     private void BuildFolderStats()
     {
-        foreach (var entry in _allEntries)
+        foreach (var (normalizedPath, entry) in _paths.Under(string.Empty))
         {
-            if (entry.IsDirectory) continue;
+            string path = normalizedPath;
+            if (entry.IsDirectory) path = path.TrimEnd('/') + "/";
 
-            string path = entry.Name.Replace('\\', '/');
+            int files = entry.IsDirectory ? 0 : 1;
+            long size = entry.IsDirectory ? 0 : entry.Size;
             int slash = path.LastIndexOf('/');
 
             while (slash > 0)
             {
                 string folder = path[..(slash + 1)];
-                _folderStats[folder] = _folderStats.TryGetValue(folder, out var s)
-                    ? (s.Files + 1, s.Size + entry.Size)
-                    : (1, entry.Size);
+                var totals = _folderStats.GetValueOrDefault(folder);
+                _folderStats[folder] = (totals.Files + files, totals.Size + size);
 
                 slash = path.LastIndexOf('/', slash - 1);
             }
@@ -693,17 +764,17 @@ public sealed class MainViewModel : ViewModelBase
         string path = _archive.Path;
         string? password = Password;
         IsBusy = true;
-        Status = $"正在检查 {Path.GetFileName(path)} 的完整性…";
+        Status = T("Checking", Path.GetFileName(path));
         try
         {
             bool passed = await Task.Run(() => _service.CheckIntegrity(path, password));
             Status = passed
-                ? "完整性检查通过。"
-                : "完整性检查未通过。压缩包可能损坏，或需要正确的密码。";
+                ? T("CheckPassed")
+                : T("CheckFailed");
         }
         catch (Exception ex)
         {
-            Status = "无法完成完整性检查：" + ex.Message;
+            Status = T("CheckError") + ex.Message;
         }
         finally
         {
@@ -719,12 +790,12 @@ public sealed class MainViewModel : ViewModelBase
 
         var dialog = new OpenFolderDialog
         {
-            Title = "选择解压目标文件夹",
+            Title = T("ExtractDestination"),
             InitialDirectory = Path.GetDirectoryName(_archive.Path),
         };
         if (dialog.ShowDialog() != true) return;
 
-        ExtractTo(dialog.FolderName, filter: null, label: "全部");
+        ExtractTo(dialog.FolderName, filter: null, label: T("All"));
     }
 
     private void ExtractSelected()
@@ -733,7 +804,7 @@ public sealed class MainViewModel : ViewModelBase
 
         var dialog = new OpenFolderDialog
         {
-            Title = "选择解压目标文件夹",
+            Title = T("ExtractDestination"),
             InitialDirectory = Path.GetDirectoryName(_archive.Path),
         };
         if (dialog.ShowDialog() != true) return;
@@ -744,7 +815,7 @@ public sealed class MainViewModel : ViewModelBase
             string prefix = _selectedEntry.FullPath;
             ExtractTo(dialog.FolderName,
                 e => e.Name.Replace('\\', '/').StartsWith(prefix, StringComparison.Ordinal),
-                $"文件夹 {_selectedEntry.Name}");
+                T("FolderLabel", _selectedEntry.Name));
         }
         else
         {
@@ -753,38 +824,58 @@ public sealed class MainViewModel : ViewModelBase
         }
     }
 
-    private void ExtractTo(string destination, Func<ArchiveEntryInfo, bool>? filter, string label)
+    private async void ExtractTo(string destination, Func<ArchiveEntryInfo, bool>? filter, string label)
     {
-        if (_archive is null) return;
+        if (_archive is not { } archive || IsBusy) return;
         IsBusy = true;
+        IsWritingArchive = true;
 
         try
         {
-            var progress = new Progress<ExtractProgress>(p =>
-                Status = $"正在解压 {p.Current}/{p.Total}: {p.EntryName}");
+            var progress = new ExtractStatusProgress(new Progress<ExtractProgress>(p =>
+                Status = T("ExtractProgress", p.Current, p.Total, p.EntryName)));
 
-            var report = _service.Extract(_archive, destination, null, progress, default, filter);
+            var report = await Task.Run(() =>
+            {
+                lock (_archiveIo)
+                    return _service.Extract(archive, destination, null, progress, default, filter);
+            });
 
-            string summary = $"解压 {label} 完成: 写入 {report.Written}, 跳过 {report.Skipped}, 失败 {report.Failed}  →  {destination}";
+            string summary = T("ExtractDone", label, report.Written, report.Skipped, report.Failed, destination);
             if (report.Messages.Count > 0)
-                summary += $"   (另有 {report.Messages.Count} 条提示: {report.Messages[0]})";
+                summary += T("ExtractNotes", report.Messages.Count, report.Messages[0]);
 
             Status = summary;
         }
         catch (Exception ex)
         {
-            Status = "解压失败: " + ex.Message;
+            Status = T("ExtractFailed") + ex.Message;
         }
         finally
         {
+            IsWritingArchive = false;
             IsBusy = false;
+        }
+    }
+
+    private sealed class ExtractStatusProgress(IProgress<ExtractProgress> target) : IProgress<ExtractProgress>
+    {
+        private long _lastReport;
+
+        public void Report(ExtractProgress update)
+        {
+            if (_lastReport != 0 && Stopwatch.GetElapsedTime(_lastReport).TotalMilliseconds < 50)
+                return;
+            _lastReport = Stopwatch.GetTimestamp();
+            target.Report(update);
         }
     }
 
     // -------------------------------------------------------------- compress
 
-    public void CreateArchive(string? preselectedSource)
+    public async void CreateArchive(string? preselectedSource)
     {
+        if (IsBusy) return;
         string source;
 
         if (!string.IsNullOrEmpty(preselectedSource) && (Directory.Exists(preselectedSource) || File.Exists(preselectedSource)))
@@ -793,7 +884,7 @@ public sealed class MainViewModel : ViewModelBase
         }
         else
         {
-            var picker = new OpenFolderDialog { Title = "选择要压缩的文件夹" };
+            var picker = new OpenFolderDialog { Title = T("ChooseFolder") };
             if (picker.ShowDialog() != true) return;
             source = picker.FolderName;
         }
@@ -804,37 +895,39 @@ public sealed class MainViewModel : ViewModelBase
 
         var save = new SaveFileDialog
         {
-            Title = "保存压缩包",
+            Title = T("SaveArchive"),
             FileName = suggested + ".zip",
             InitialDirectory = Path.GetDirectoryName(source),
-            Filter = "ZIP 压缩包|*.zip|7-Zip 压缩包|*.7z",
+            Filter = T("SaveFilter"),
         };
         if (save.ShowDialog() != true) return;
 
         IsBusy = true;
-        Status = "正在压缩…";
+        IsWritingArchive = true;
+        Status = T("Compressing");
 
         try
         {
-            var kind = Path.GetExtension(save.FileName).Equals(".7z", StringComparison.OrdinalIgnoreCase)
-                ? ArchiveKind.SevenZip
-                : ArchiveKind.Zip;
-
-            _service.Compress([source], save.FileName, new CompressOptions
+            string destination = save.FileName;
+            var options = new CompressOptions
             {
-                Kind = kind,
+                Kind = Path.GetExtension(destination).Equals(".7z", StringComparison.OrdinalIgnoreCase)
+                    ? ArchiveKind.SevenZip
+                    : ArchiveKind.Zip,
                 Password = string.IsNullOrEmpty(Password) ? null : Password,
                 CompressionLevel = SelectedLevel.Level,
-            });
+            };
+            await Task.Run(() => _service.Compress([source], destination, options));
 
-            Status = $"压缩完成: {save.FileName}   ({ArchiveEntryInfo.FormatSize(new FileInfo(save.FileName).Length)})";
+            Status = T("Compressed", destination, ArchiveEntryInfo.FormatSize(new FileInfo(destination).Length));
         }
         catch (Exception ex)
         {
-            Status = "压缩失败: " + ex.Message;
+            Status = T("CompressFailed") + ex.Message;
         }
         finally
         {
+            IsWritingArchive = false;
             IsBusy = false;
         }
     }
@@ -845,7 +938,7 @@ public sealed class MainViewModel : ViewModelBase
     {
         PreviewText = null;
         PreviewImage = null;
-        PreviewHeader = "选择左侧的一个文件以预览";
+        PreviewHeader = T("Preview");
     }
 
     private void UpdatePreview()
@@ -861,26 +954,32 @@ public sealed class MainViewModel : ViewModelBase
         if (_selectedEntry.IsFolder)
         {
             PreviewImage = null;
-            PreviewHeader = $"{_selectedEntry.Name}/   (文件夹)";
+            PreviewHeader = T("FolderPreviewTitle", _selectedEntry.Name, _selectedEntry.FolderFileCount);
             PreviewText =
-                $"文件夹: {_selectedEntry.FullPath}\n" +
-                $"文件数: {_selectedEntry.FolderFileCount}\n" +
-                $"总大小: {ArchiveEntryInfo.FormatSize(_selectedEntry.FolderTotalSize)}\n\n" +
-                "双击进入该文件夹。";
+                T("FolderPreviewPath", _selectedEntry.FullPath) +
+                T("FolderPreviewCount", _selectedEntry.FolderFileCount) +
+                T("FolderPreviewSize", ArchiveEntryInfo.FormatSize(_selectedEntry.FolderTotalSize)) +
+                T("OpenFolderHint");
             return;
         }
 
         var info = _selectedEntry.Info!;
+        PreviewHeader = _selectedEntry.FullPath;
 
         try
         {
-            using var stream = _archive.OpenEntry(info.Index);
-            var result = PreviewService.Create(info.Name, stream, info.Size);
+            PreviewResult result;
+            lock (_archiveIo)
+            {
+                using var stream = _archive.OpenEntry(info.Index);
+                result = PreviewService.Create(info.Name, stream, info.Size);
+            }
 
             // Lead the header with what the file actually IS - the extension alone is often
             // wrong, and for a binary it is the only thing that makes the pane meaningful.
             PreviewHeader = $"{_selectedEntry.FullPath}\n" +
-                            $"{result.Type.Display}   ·   {ArchiveEntryInfo.FormatSize(info.Size)}";
+                            $"{result.Type.Display}   ·   {ArchiveEntryInfo.FormatSize(info.Size)}" +
+                            (string.IsNullOrEmpty(_selectedEntry.Modified) ? string.Empty : $"   ·   {_selectedEntry.Modified}");
 
             switch (result.Kind)
             {
@@ -893,21 +992,21 @@ public sealed class MainViewModel : ViewModelBase
                 case PreviewKind.Hex:
                     PreviewImage = null;
                     PreviewText = result.Text ?? string.Empty;
-                    if (result.EncodingName is { } enc) PreviewHeader += $"   ·   编码: {enc}";
-                    if (result.Truncated) PreviewHeader += "   ·   已截断显示";
+                    if (result.EncodingName is { } enc) PreviewHeader += T("PreviewEncoding", enc);
+                    if (result.Truncated) PreviewHeader += T("PreviewTruncated");
                     break;
 
                 default:
                     PreviewImage = null;
-                    PreviewText = result.Message ?? "无可预览内容。";
+                    PreviewText = result.Message ?? T("NoPreview");
                     break;
             }
         }
         catch (Exception ex)
         {
             PreviewImage = null;
-            PreviewText = "无法预览: " + ex.Message +
-                          (info.IsEncrypted && string.IsNullOrEmpty(Password) ? "\n\n该条目已加密，请先在工具栏填写密码。" : string.Empty);
+            PreviewText = T("PreviewError") + ex.Message +
+                          (info.IsEncrypted && string.IsNullOrEmpty(Password) ? T("EncryptedPreview") : string.Empty);
         }
     }
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>DeepArc ZIP archive</title>
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#449EFF"/>
+      <stop offset=".48" stop-color="#2278EA"/>
+      <stop offset="1" stop-color="#174FB1"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#BCE7FF"/>
+      <stop offset="1" stop-color="#77BDFF"/>
+    </linearGradient>
+  </defs>
+  <g id="document-cover">
+    <path d="M127 42h172l124 124v247c0 32-24 56-56 56H127c-32 0-56-24-56-56V98c0-32 24-56 56-56Z"
+          fill="url(#cover)" stroke="#143D83" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M299 52v81c0 20 15 35 35 35h79Z" fill="url(#fold)"/>
+    <path d="M299 56v77c0 20 15 35 35 35h76" fill="none"
+          stroke="#1B5ABB" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g id="zipper">
+    <path d="M188 57v255" fill="none" stroke="#1753A9" stroke-width="74"/>
+    <path d="M165 72h27m-8 40h27m-46 40h27m-8 40h27m-46 40h27m-8 40h27"
+          fill="none" stroke="#D9F2FF" stroke-width="21" stroke-linecap="square"/>
+    <path d="M163 301h50l15 54v38c0 17-13 30-30 30h-20c-17 0-30-13-30-30v-38Z"
+          fill="#D9F2FF" stroke="#14458F" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="174" y="367" width="28" height="24" rx="7" fill="#164B9D"/>
+  </g>
+</svg>

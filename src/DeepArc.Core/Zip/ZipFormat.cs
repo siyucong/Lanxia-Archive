@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Buffers.Binary;
 
 namespace DeepArc.Core.Zip;
@@ -161,7 +162,7 @@ public static class ZipCentralDirectory
 
         long eocdOffset = FindEndOfCentralDirectory(stream);
         if (eocdOffset < 0)
-            throw new InvalidDataException("找不到 ZIP 中央目录 (EOCD 签名缺失)。");
+            throw new InvalidDataException(T("MissingEocd"));
 
         Span<byte> eocd = stackalloc byte[22];
         stream.Position = eocdOffset;
@@ -327,7 +328,7 @@ public static class ZipCentralDirectory
         while (read < buffer.Length)
         {
             int n = stream.Read(buffer[read..]);
-            if (n <= 0) throw new EndOfStreamException("ZIP 结构被截断。");
+            if (n <= 0) throw new EndOfStreamException(T("ZipTruncated"));
             read += n;
         }
     }

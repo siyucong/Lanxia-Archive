@@ -1,0 +1,807 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Product" xml:space="preserve">
+    <value>藍匣圧縮</value>
+  </data>
+  <data name="Associations" xml:space="preserve">
+    <value>ファイルの関連付け</value>
+  </data>
+  <data name="AssociationsHelp" xml:space="preserve">
+    <value>Windows で藍匣圧縮に関連付ける形式を選びます。</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>ダークモード</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>ライトモード</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>バージョン情報</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>藍匣圧縮について</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>原作者 · siyucong</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>書庫を開く</value>
+  </data>
+  <data name="OpenShortcut" xml:space="preserve">
+    <value>書庫を開く（Ctrl+O）</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>書庫を作成</value>
+  </data>
+  <data name="CreateShortcut" xml:space="preserve">
+    <value>書庫を作成（Ctrl+N）</value>
+  </data>
+  <data name="ExtractAll" xml:space="preserve">
+    <value>すべて展開</value>
+  </data>
+  <data name="ExtractSelected" xml:space="preserve">
+    <value>選択項目を展開</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>書庫をテスト</value>
+  </data>
+  <data name="CheckHelp" xml:space="preserve">
+    <value>開いている書庫を検査します。暗号化された書庫にはパスワードが必要です。</value>
+  </data>
+  <data name="FilenameEncoding" xml:space="preserve">
+    <value>ファイル名の文字コード</value>
+  </data>
+  <data name="EncodingHelp" xml:space="preserve">
+    <value>自動判定が正しくない場合は、ZIP のファイル名の文字コードを指定できます。</value>
+  </data>
+  <data name="CompressionLevel" xml:space="preserve">
+    <value>圧縮レベル</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="ArchivePassword" xml:space="preserve">
+    <value>書庫のパスワード</value>
+  </data>
+  <data name="PasswordHelp" xml:space="preserve">
+    <value>暗号化された書庫を開く、検査する、展開する、または作成するために使います。</value>
+  </data>
+  <data name="DetectedFormat" xml:space="preserve">
+    <value>検出された書庫形式</value>
+  </data>
+  <data name="ParentFolder" xml:space="preserve">
+    <value>↑ 上の階層</value>
+  </data>
+  <data name="ParentShortcut" xml:space="preserve">
+    <value>上の階層（Alt+↑）</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="Modified" xml:space="preserve">
+    <value>更新日時</value>
+  </data>
+  <data name="Risk" xml:space="preserve">
+    <value>注意事項</value>
+  </data>
+  <data name="ResizePreview" xml:space="preserve">
+    <value>ファイル一覧とプレビューの幅を調整</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="ZoomFit" xml:space="preserve">
+    <value>ウィンドウに合わせる</value>
+  </data>
+  <data name="ZoomActual" xml:space="preserve">
+    <value>実際のサイズ</value>
+  </data>
+  <data name="SelectPreview" xml:space="preserve">
+    <value>項目を選択してプレビュー</value>
+  </data>
+  <data name="DropHint" xml:space="preserve">
+    <value>書庫をここにドロップするか、ファイルを選択してください。</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>ファイルを選択</value>
+  </data>
+  <data name="EncryptTitle" xml:space="preserve">
+    <value>藍匣圧縮 · 暗号化して圧縮</value>
+  </data>
+  <data name="SetPassword" xml:space="preserve">
+    <value>書庫のパスワードを設定</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>パスワードの確認</value>
+  </data>
+  <data name="EncryptHelp" xml:space="preserve">
+    <value>7z はファイルの内容と名前の両方を暗号化します。</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="StartCompress" xml:space="preserve">
+    <value>圧縮を開始</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>入力されたパスワードが一致しません。</value>
+  </data>
+  <data name="OneFileOrFolder" xml:space="preserve">
+    <value>ファイルまたはフォルダーを選択してください。</value>
+  </data>
+  <data name="ShellErrorTitle" xml:space="preserve">
+    <value>藍匣圧縮 · 圧縮に失敗しました</value>
+  </data>
+  <data name="AssociationFallback" xml:space="preserve">
+    <value>Windows の「設定 → アプリ → 既定のアプリ」で藍匣圧縮を検索してください。</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>藍匣圧縮で予期しないエラーが発生しました</value>
+  </data>
+  <data name="MissingSelected" xml:space="preserve">
+    <value>選択したファイルまたはフォルダーが見つかりません。</value>
+  </data>
+  <data name="SelectOnDisk" xml:space="preserve">
+    <value>ディスク上のファイルまたはフォルダーを選択してください。</value>
+  </data>
+  <data name="SaveArchive" xml:space="preserve">
+    <value>書庫を保存</value>
+  </data>
+  <data name="SaveFilter" xml:space="preserve">
+    <value>ZIP 書庫|*.zip|7-Zip 書庫|*.7z</value>
+  </data>
+  <data name="ShellSaveFilter" xml:space="preserve">
+    <value>ZIP 書庫 (*.zip)|*.zip|7-Zip 書庫 (*.7z)|*.7z</value>
+  </data>
+  <data name="ShellDestination" xml:space="preserve">
+    <value>藍匣圧縮 · 書庫に追加</value>
+  </data>
+  <data name="ShellDestinationHint" xml:space="preserve">
+    <value>書庫の名前、保存先、形式を選択してください。</value>
+  </data>
+  <data name="ShellExtension" xml:space="preserve">
+    <value>拡張子は .zip または .7z を指定してください。</value>
+  </data>
+  <data name="ShellDifferentName" xml:space="preserve">
+    <value>元のファイルとは異なる書庫名を指定してください。</value>
+  </data>
+  <data name="EncryptedSuffix" xml:space="preserve">
+    <value>（暗号化）</value>
+  </data>
+  <data name="ShellProgress" xml:space="preserve">
+    <value>藍匣圧縮 · 圧縮中</value>
+  </data>
+  <data name="EnterFolder" xml:space="preserve">
+    <value>ダブルクリックでフォルダーを開く</value>
+  </data>
+  <data name="OpenFolderHint" xml:space="preserve">
+    <value>ダブルクリックでフォルダーを開きます。</value>
+  </data>
+  <data name="ScrollUp" xml:space="preserve">
+    <value>上にスクロール</value>
+  </data>
+  <data name="ScrollDown" xml:space="preserve">
+    <value>下にスクロール</value>
+  </data>
+  <data name="ScrollLeft" xml:space="preserve">
+    <value>左にスクロール</value>
+  </data>
+  <data name="ScrollRight" xml:space="preserve">
+    <value>右にスクロール</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>{0} 項目</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="EncodingAuto" xml:space="preserve">
+    <value>自動判定</value>
+  </data>
+  <data name="SimplifiedChinese" xml:space="preserve">
+    <value>中国語（簡体字、GB18030/GBK）</value>
+  </data>
+  <data name="TraditionalChinese" xml:space="preserve">
+    <value>中国語（繁体字、Big5）</value>
+  </data>
+  <data name="EncodingJapanese" xml:space="preserve">
+    <value>日本語（Shift-JIS）</value>
+  </data>
+  <data name="EncodingKorean" xml:space="preserve">
+    <value>韓国語（EUC-KR）</value>
+  </data>
+  <data name="EncodingWestern" xml:space="preserve">
+    <value>西欧言語（Windows-1252）</value>
+  </data>
+  <data name="CompressionFast" xml:space="preserve">
+    <value>高速（サイズ大）</value>
+  </data>
+  <data name="CompressionNormal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="CompressionMax" xml:space="preserve">
+    <value>最大（低速）</value>
+  </data>
+  <data name="RootFolder" xml:space="preserve">
+    <value>ルート</value>
+  </data>
+  <data name="OpenFilter" xml:space="preserve">
+    <value>書庫|*.zip;*.zipx;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.tbz2;*.xz;*.txz;*.zst;*.lzh;*.lha;*.cab;*.iso|すべてのファイル|*.*</value>
+  </data>
+  <data name="TrustedEncoding" xml:space="preserve">
+    <value>{0}（確定）</value>
+  </data>
+  <data name="GuessedEncoding" xml:space="preserve">
+    <value>{0}（推定）</value>
+  </data>
+  <data name="EncodingCandidates" xml:space="preserve">
+    <value>  候補: </value>
+  </data>
+  <data name="FilesCount" xml:space="preserve">
+    <value>ファイル {0} 件  ·  </value>
+  </data>
+  <data name="FoldersCount" xml:space="preserve">
+    <value>フォルダー {0} 件  ·  {1}</value>
+  </data>
+  <data name="FlaggedCount" xml:space="preserve">
+    <value>注意が必要な項目: {0} 件</value>
+  </data>
+  <data name="Opened" xml:space="preserve">
+    <value>書庫を開きました</value>
+  </data>
+  <data name="DetectedEncodingLabel" xml:space="preserve">
+    <value>ファイル名の文字コード: {0}{1}</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>開けませんでした: </value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>{0} を検査中…</value>
+  </data>
+  <data name="CheckPassed" xml:space="preserve">
+    <value>書庫の検査に成功しました。</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>書庫の検査に失敗しました。書庫が壊れているか、正しいパスワードが必要です。</value>
+  </data>
+  <data name="CheckError" xml:space="preserve">
+    <value>書庫の検査を完了できませんでした: </value>
+  </data>
+  <data name="ExtractDestination" xml:space="preserve">
+    <value>展開先フォルダーを選択</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべての項目</value>
+  </data>
+  <data name="FolderLabel" xml:space="preserve">
+    <value>フォルダー {0}</value>
+  </data>
+  <data name="ExtractProgress" xml:space="preserve">
+    <value>展開中 {0}/{1}: {2}</value>
+  </data>
+  <data name="ExtractDone" xml:space="preserve">
+    <value>{0} の展開結果: 書き込み {1} 件、スキップ {2} 件、失敗 {3} 件  →  {4}</value>
+  </data>
+  <data name="ExtractNotes" xml:space="preserve">
+    <value>   （通知 {0} 件、最初の通知: {1}）</value>
+  </data>
+  <data name="ExtractFailed" xml:space="preserve">
+    <value>展開に失敗しました: </value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>圧縮するフォルダーを選択</value>
+  </data>
+  <data name="Compressing" xml:space="preserve">
+    <value>圧縮中…</value>
+  </data>
+  <data name="Compressed" xml:space="preserve">
+    <value>書庫を作成しました: {0}   ({1})</value>
+  </data>
+  <data name="CompressFailed" xml:space="preserve">
+    <value>圧縮に失敗しました: </value>
+  </data>
+  <data name="FolderPreviewTitle" xml:space="preserve">
+    <value>{0}/
+フォルダー · ファイル {1} 件</value>
+  </data>
+  <data name="FolderPreviewPath" xml:space="preserve">
+    <value>フォルダー: {0}
+</value>
+  </data>
+  <data name="FolderPreviewCount" xml:space="preserve">
+    <value>ファイル数: {0}
+</value>
+  </data>
+  <data name="FolderPreviewSize" xml:space="preserve">
+    <value>合計サイズ: {0}
+
+</value>
+  </data>
+  <data name="PreviewEncoding" xml:space="preserve">
+    <value>   ·   文字コード: {0}</value>
+  </data>
+  <data name="PreviewTruncated" xml:space="preserve">
+    <value>   ·   一部のみ表示</value>
+  </data>
+  <data name="NoPreview" xml:space="preserve">
+    <value>プレビューできません。</value>
+  </data>
+  <data name="PreviewError" xml:space="preserve">
+    <value>プレビューできませんでした: </value>
+  </data>
+  <data name="EncryptedPreview" xml:space="preserve">
+    <value>
+
+この項目は暗号化されています。ツールバーにパスワードを入力してください。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>選択した言語を適用するため、藍匣圧縮を再起動しますか？</value>
+  </data>
+  <data name="RestartFailed" xml:space="preserve">
+    <value>藍匣圧縮を再起動できませんでした。閉じてから開き直してください。</value>
+  </data>
+  <data name="LargeImage" xml:space="preserve">
+    <value>画像が大きすぎるためプレビューできません（{0}）。</value>
+  </data>
+  <data name="EncodingDetected" xml:space="preserve">
+    <value>{0}（検出）</value>
+  </data>
+  <data name="DetectType" xml:space="preserve">
+    <value>ファイルの種類: {0}</value>
+  </data>
+  <data name="DetectSize" xml:space="preserve">
+    <value>サイズ: {0}</value>
+  </data>
+  <data name="DetectFirstBytes" xml:space="preserve">
+    <value>、先頭 {0} バイトを表示</value>
+  </data>
+  <data name="HexHeader" xml:space="preserve">
+    <value>位置(h)   00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F  テキスト</value>
+  </data>
+  <data name="FallbackGB" xml:space="preserve">
+    <value>GB18030（代替）</value>
+  </data>
+  <data name="SeekInput" xml:space="preserve">
+    <value>シーク可能なストリームが必要です。</value>
+  </data>
+  <data name="ZipEntryUnsupported" xml:space="preserve">
+    <value>内蔵 ZIP リーダーで項目 {0} を処理できません（方式={1}、暗号化={2}）。</value>
+  </data>
+  <data name="ZipLocalSignature" xml:space="preserve">
+    <value>項目 {0} のローカルヘッダーのシグネチャが無効です。</value>
+  </data>
+  <data name="ZipPastEnd" xml:space="preserve">
+    <value>項目 {0} のデータがファイルの末尾を超えています。</value>
+  </data>
+  <data name="ZipMethod" xml:space="preserve">
+    <value>圧縮方式 {0} はサポートされていません。</value>
+  </data>
+  <data name="ZipLocalTruncated" xml:space="preserve">
+    <value>ローカルファイルヘッダーが途中で切れています。</value>
+  </data>
+  <data name="SeekOutside" xml:space="preserve">
+    <value>シーク位置が項目の範囲外です。</value>
+  </data>
+  <data name="NameSanitized" xml:space="preserve">
+    <value>名前を修正しました: {0} → {1}</value>
+  </data>
+  <data name="OutsideDestination" xml:space="preserve">
+    <value>展開先の外への書き込みを拒否しました: {0}</value>
+  </data>
+  <data name="EncodingUnrecognized" xml:space="preserve">
+    <value>未判定</value>
+  </data>
+  <data name="Utf8Flag" xml:space="preserve">
+    <value>UTF-8 フラグ</value>
+  </data>
+  <data name="UnicodeField" xml:space="preserve">
+    <value>Unicode 拡張フィールド</value>
+  </data>
+  <data name="FallbackSource" xml:space="preserve">
+    <value>代替（GB18030）</value>
+  </data>
+  <data name="MissingEocd" xml:space="preserve">
+    <value>ZIP のセントラルディレクトリが見つかりません（EOCD シグネチャがありません）。</value>
+  </data>
+  <data name="ZipTruncated" xml:space="preserve">
+    <value>ZIP の構造が途中で切れています。</value>
+  </data>
+  <data name="SeekOutput" xml:space="preserve">
+    <value>ZIP の書き込みにはシーク可能な出力ストリームが必要です。</value>
+  </data>
+  <data name="Zip64Entry" xml:space="preserve">
+    <value>項目が大きすぎます。ZIP64 の書き込みには対応していません。</value>
+  </data>
+  <data name="Zip64EntryPath" xml:space="preserve">
+    <value>項目が大きすぎます。ZIP64 の書き込みには対応していません: {0}</value>
+  </data>
+  <data name="Zip64Archive" xml:space="preserve">
+    <value>書庫が大きすぎます。ZIP64 の書き込みには対応していません。</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="ArchiveClosed" xml:space="preserve">
+    <value>書庫が開かれていません。</value>
+  </data>
+  <data name="UnknownType" xml:space="preserve">
+    <value>不明な形式</value>
+  </data>
+  <data name="TypePng" xml:space="preserve">
+    <value>PNG 画像</value>
+  </data>
+  <data name="TypeJpeg" xml:space="preserve">
+    <value>JPEG 画像</value>
+  </data>
+  <data name="TypeGif" xml:space="preserve">
+    <value>GIF 画像</value>
+  </data>
+  <data name="TypeBmp" xml:space="preserve">
+    <value>BMP ビットマップ</value>
+  </data>
+  <data name="TypeWebp" xml:space="preserve">
+    <value>WebP 画像</value>
+  </data>
+  <data name="TypeWav" xml:space="preserve">
+    <value>WAV 音声</value>
+  </data>
+  <data name="TypeAvi" xml:space="preserve">
+    <value>AVI 動画</value>
+  </data>
+  <data name="TypeTiff" xml:space="preserve">
+    <value>TIFF 画像</value>
+  </data>
+  <data name="TypeIco" xml:space="preserve">
+    <value>Windows アイコン</value>
+  </data>
+  <data name="TypePsd" xml:space="preserve">
+    <value>Photoshop ドキュメント</value>
+  </data>
+  <data name="TypeMpeg" xml:space="preserve">
+    <value>MPEG 動画</value>
+  </data>
+  <data name="TypeMov" xml:space="preserve">
+    <value>QuickTime 動画</value>
+  </data>
+  <data name="TypeAvif" xml:space="preserve">
+    <value>AVIF 画像</value>
+  </data>
+  <data name="TypeHeic" xml:space="preserve">
+    <value>HEIC 画像</value>
+  </data>
+  <data name="TypeM4a" xml:space="preserve">
+    <value>M4A 音声</value>
+  </data>
+  <data name="TypeMp4" xml:space="preserve">
+    <value>MP4 動画</value>
+  </data>
+  <data name="TypeMkv" xml:space="preserve">
+    <value>Matroska/WebM 動画</value>
+  </data>
+  <data name="TypeMp3" xml:space="preserve">
+    <value>MP3 音声</value>
+  </data>
+  <data name="TypeFlac" xml:space="preserve">
+    <value>FLAC 音声</value>
+  </data>
+  <data name="TypeOgg" xml:space="preserve">
+    <value>Ogg 音声</value>
+  </data>
+  <data name="TypePdf" xml:space="preserve">
+    <value>PDF ドキュメント</value>
+  </data>
+  <data name="TypeDoc" xml:space="preserve">
+    <value>Word 文書（旧形式）</value>
+  </data>
+  <data name="TypeXls" xml:space="preserve">
+    <value>Excel ブック（旧形式）</value>
+  </data>
+  <data name="TypePpt" xml:space="preserve">
+    <value>PowerPoint プレゼンテーション（旧形式）</value>
+  </data>
+  <data name="TypeMsi" xml:space="preserve">
+    <value>Windows インストーラー</value>
+  </data>
+  <data name="TypeOle" xml:space="preserve">
+    <value>OLE 複合ドキュメント</value>
+  </data>
+  <data name="TypeRtf" xml:space="preserve">
+    <value>RTF ドキュメント</value>
+  </data>
+  <data name="TypeDocx" xml:space="preserve">
+    <value>Word 文書（.docx）</value>
+  </data>
+  <data name="TypeXlsx" xml:space="preserve">
+    <value>Excel ブック（.xlsx）</value>
+  </data>
+  <data name="TypePptx" xml:space="preserve">
+    <value>PowerPoint プレゼンテーション（.pptx）</value>
+  </data>
+  <data name="TypeJar" xml:space="preserve">
+    <value>Java JAR 書庫</value>
+  </data>
+  <data name="TypeEpub" xml:space="preserve">
+    <value>EPUB 電子書籍</value>
+  </data>
+  <data name="TypeZip" xml:space="preserve">
+    <value>ZIP 書庫</value>
+  </data>
+  <data name="Type7z" xml:space="preserve">
+    <value>7-Zip 書庫</value>
+  </data>
+  <data name="TypeRar" xml:space="preserve">
+    <value>RAR 書庫</value>
+  </data>
+  <data name="TypeGzip" xml:space="preserve">
+    <value>GZip ストリーム</value>
+  </data>
+  <data name="TypeBzip" xml:space="preserve">
+    <value>BZip2 ストリーム</value>
+  </data>
+  <data name="TypeXz" xml:space="preserve">
+    <value>XZ ストリーム</value>
+  </data>
+  <data name="TypeZstd" xml:space="preserve">
+    <value>Zstandard ストリーム</value>
+  </data>
+  <data name="TypeCab" xml:space="preserve">
+    <value>CAB 書庫</value>
+  </data>
+  <data name="TypeLzh" xml:space="preserve">
+    <value>LHA/LZH 書庫</value>
+  </data>
+  <data name="TypeTar" xml:space="preserve">
+    <value>TAR 書庫</value>
+  </data>
+  <data name="TypeExe" xml:space="preserve">
+    <value>Windows 実行ファイル</value>
+  </data>
+  <data name="TypeElf" xml:space="preserve">
+    <value>Linux 実行ファイル</value>
+  </data>
+  <data name="TypeLink" xml:space="preserve">
+    <value>Windows ショートカット</value>
+  </data>
+  <data name="TypeClass" xml:space="preserve">
+    <value>Java バイトコード</value>
+  </data>
+  <data name="TypeWasm" xml:space="preserve">
+    <value>WebAssembly モジュール</value>
+  </data>
+  <data name="TypeChm" xml:space="preserve">
+    <value>Windows ヘルプファイル</value>
+  </data>
+  <data name="TypeDb" xml:space="preserve">
+    <value>SQLite データベース</value>
+  </data>
+  <data name="TypeOtf" xml:space="preserve">
+    <value>OpenType フォント</value>
+  </data>
+  <data name="TypeWoff" xml:space="preserve">
+    <value>WOFF ウェブフォント</value>
+  </data>
+  <data name="TypeWoff2" xml:space="preserve">
+    <value>WOFF2 ウェブフォント</value>
+  </data>
+  <data name="TypeTorrent" xml:space="preserve">
+    <value>BitTorrent ファイル</value>
+  </data>
+  <data name="TypeTxt" xml:space="preserve">
+    <value>テキストファイル</value>
+  </data>
+  <data name="InconsistentZip" xml:space="preserve">
+    <value>ZIP と 7z.dll の項目数が一致しないため（{0} と {1}）、代替方法で安全に展開できません。</value>
+  </data>
+  <data name="NoEntryStream" xml:space="preserve">
+    <value>項目 {0} はストリームで読み取れません。</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>ファイルが見つかりません。</value>
+  </data>
+  <data name="EncodingUncertain" xml:space="preserve">
+    <value>ファイル名の文字コードを特定できません。「ファイル名の文字コード」で確認してください。</value>
+  </data>
+  <data name="EncodingNative" xml:space="preserve">
+    <value>UTF-8（書庫形式に準拠）</value>
+  </data>
+  <data name="EncodingSystem" xml:space="preserve">
+    <value>システムコードページ（誤判定の可能性あり）</value>
+  </data>
+  <data name="EncodingSystemNote" xml:space="preserve">
+    <value>この形式ではシステムコードページを使うため、UTF-8 以外の名前は文字化けすることがあります。</value>
+  </data>
+  <data name="EncodingSevenZip" xml:space="preserve">
+    <value>7z.dll（システムコードページ）</value>
+  </data>
+  <data name="EncodingSevenZipNote" xml:space="preserve">
+    <value>この形式を処理する 7z.dll は文字コードを判定しません。UTF-8 以外の名前は文字化けすることがあります。</value>
+  </data>
+  <data name="ArchiveOpenError" xml:space="preserve">
+    <value>書庫を開けませんでした。
+マネージドリーダー: {0}
+7z.dll: {1}</value>
+  </data>
+  <data name="ReaderDecoded" xml:space="preserve">
+    <value>書庫リーダーで復号</value>
+  </data>
+  <data name="InferredFromName" xml:space="preserve">
+    <value>書庫名から推定</value>
+  </data>
+  <data name="CreateDirectoryFailed" xml:space="preserve">
+    <value>フォルダー {0} を作成できません: {1}</value>
+  </data>
+  <data name="UnsafePath" xml:space="preserve">
+    <value>安全でないパスをスキップしました: {0}</value>
+  </data>
+  <data name="ExtractEntryFailed" xml:space="preserve">
+    <value>{0} を展開できません: {1}</value>
+  </data>
+  <data name="NoFilesToCompress" xml:space="preserve">
+    <value>圧縮するファイルがありません。</value>
+  </data>
+  <data name="UnsupportedCreate" xml:space="preserve">
+    <value>{0} 形式の作成には対応していません。</value>
+  </data>
+  <data name="RiskBidi" xml:space="preserve">
+    <value>名前に拡張子を偽装できる双方向制御文字が含まれています</value>
+  </data>
+  <data name="RiskTraversal" xml:space="preserve">
+    <value>パスに .. が含まれています（ディレクトリトラバーサル）</value>
+  </data>
+  <data name="RiskExtension" xml:space="preserve">
+    <value>二重拡張子（{0}{1}）</value>
+  </data>
+  <data name="RiskExecutable" xml:space="preserve">
+    <value>実行ファイル</value>
+  </data>
+  <data name="RiskScript" xml:space="preserve">
+    <value>スクリプトファイル</value>
+  </data>
+  <data name="RiskOffice" xml:space="preserve">
+    <value>マクロ付き Office 文書</value>
+  </data>
+  <data name="RiskRatio" xml:space="preserve">
+    <value>圧縮率が異常です（{0:N0}:1）</value>
+  </data>
+  <data name="CliUnknownVerb" xml:space="preserve">
+    <value>不明なコマンド: {0}</value>
+  </data>
+  <data name="CliListUsage" xml:space="preserve">
+    <value>使い方: darc l &lt;書庫&gt;</value>
+  </data>
+  <data name="CliFile" xml:space="preserve">
+    <value>ファイル: {0}</value>
+  </data>
+  <data name="CliFormat" xml:space="preserve">
+    <value>形式: {0}</value>
+  </data>
+  <data name="CliEncoding" xml:space="preserve">
+    <value>ファイル名の文字コード: {0}</value>
+  </data>
+  <data name="CliTrusted" xml:space="preserve">
+    <value>（書庫の指定）</value>
+  </data>
+  <data name="CliEstimated" xml:space="preserve">
+    <value>（推定）</value>
+  </data>
+  <data name="CliCandidates" xml:space="preserve">
+    <value>候補: </value>
+  </data>
+  <data name="CliNote" xml:space="preserve">
+    <value>通知: {0}</value>
+  </data>
+  <data name="CliNameSource" xml:space="preserve">
+    <value>名前の取得元</value>
+  </data>
+  <data name="CliDirectory" xml:space="preserve">
+    <value>&lt;フォルダー&gt;</value>
+  </data>
+  <data name="CliEncrypted" xml:space="preserve">
+    <value>  [暗号化]</value>
+  </data>
+  <data name="CliSummary" xml:space="preserve">
+    <value>ファイル {0} 件、フォルダー {1} 件、展開後 {2}</value>
+  </data>
+  <data name="CliExtractUsage" xml:space="preserve">
+    <value>使い方: darc x &lt;書庫&gt; &lt;展開先&gt;</value>
+  </data>
+  <data name="CliExtractEncoding" xml:space="preserve">
+    <value>形式 {0} · ファイル名の文字コード {1}</value>
+  </data>
+  <data name="CliExtractReport" xml:space="preserve">
+    <value>書き込み {0} 件、スキップ {1} 件、失敗 {2} 件</value>
+  </data>
+  <data name="CliTestUsage" xml:space="preserve">
+    <value>使い方: darc t &lt;書庫&gt; [--password &lt;パスワード&gt;]</value>
+  </data>
+  <data name="CliCreateUsage" xml:space="preserve">
+    <value>使い方: darc a &lt;出力先&gt; &lt;入力...&gt; [--format zip|7z] [--password &lt;パスワード&gt;]</value>
+  </data>
+  <data name="CliMissingPassword" xml:space="preserve">
+    <value>--password には値が必要です</value>
+  </data>
+  <data name="CliLevel" xml:space="preserve">
+    <value>--level には 0～9 を指定してください</value>
+  </data>
+  <data name="CliThreads" xml:space="preserve">
+    <value>--threads には整数を指定してください</value>
+  </data>
+  <data name="CliMissingFormat" xml:space="preserve">
+    <value>--format には値が必要です</value>
+  </data>
+  <data name="CliFormatUnsupported" xml:space="preserve">
+    <value>サポートされていない形式: {0}</value>
+  </data>
+  <data name="CliNoInput" xml:space="preserve">
+    <value>入力ファイルがありません</value>
+  </data>
+  <data name="CliConflict" xml:space="preserve">
+    <value>出力の拡張子は {0} ですが、--format には {1} が指定されています。形式を揃えてください。</value>
+  </data>
+  <data name="CliCreated" xml:space="preserve">
+    <value>{0} を作成しました（{1}）</value>
+  </data>
+  <data name="CliEncryptedOutput" xml:space="preserve">
+    <value>  [暗号化]</value>
+  </data>
+  <data name="CliUnsupportedExtension" xml:space="preserve">
+    <value>'{0}' 形式は作成できません。藍匣圧縮では ZIP と 7-Zip を作成できます。</value>
+  </data>
+  <data name="CliMissingEncoding" xml:space="preserve">
+    <value>--encoding には値が必要です</value>
+  </data>
+  <data name="CliError" xml:space="preserve">
+    <value>エラー: </value>
+  </data>
+  <data name="CliLanguageUsage" xml:space="preserve">
+    <value>使い方: darc --lang zh-CN|en-US|ja-JP &lt;コマンド&gt;</value>
+  </data>
+  <data name="CliHelp" xml:space="preserve">
+    <value>darc - 藍匣圧縮のコマンドライン
+
+  darc l &lt;書庫&gt; [--encoding &lt;文字コード&gt;] [--password &lt;パスワード&gt;]
+      項目とファイル名の文字コードを一覧表示
+  darc x &lt;書庫&gt; &lt;展開先&gt; [--encoding &lt;文字コード&gt;] [--password &lt;パスワード&gt;]
+      書庫を展開。--encoding で文字コードを指定できます。
+  darc t &lt;書庫&gt; [--password &lt;パスワード&gt;]
+      書庫の整合性を検査
+  darc a &lt;出力先&gt; &lt;入力...&gt; [--format zip|7z] [--password &lt;パスワード&gt;] [--level 0-9] [--threads N]
+      書庫を作成。ZIP は並列圧縮に対応。
+
+文字コード: utf-8 | gb18030 | big5 | shift_jis | euc-kr | windows-1252
+言語: コマンドの前に --lang zh-CN、--lang en-US、--lang ja-JP を指定</value>
+  </data>
+</root>

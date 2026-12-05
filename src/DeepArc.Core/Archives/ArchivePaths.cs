@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 namespace DeepArc.Core.Archives;
 
 /// <summary>
@@ -100,7 +101,7 @@ public static class ArchivePaths
         relativePath = string.Join('\\', safe);
 
         if (altered)
-            warning = $"名称已清理: {entryName} -> {relativePath}";
+            warning = T("NameSanitized", entryName, relativePath);
 
         return true;
     }
@@ -121,7 +122,7 @@ public static class ArchivePaths
         if (!combined.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) &&
             !string.Equals(combined, rootFull, StringComparison.OrdinalIgnoreCase))
         {
-            throw new IOException($"拒绝写入目标目录之外的路径: {relativePath}");
+            throw new IOException(T("OutsideDestination", relativePath));
         }
 
         return combined;

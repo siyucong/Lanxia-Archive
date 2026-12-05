@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text;
@@ -47,7 +48,7 @@ public sealed class ArchiveService
     /// <summary>Tests the archive with 7z.dll without writing extracted files.</summary>
     public bool CheckIntegrity(string path, string? password = null)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException("找不到文件。", path);
+        if (!File.Exists(path)) throw new FileNotFoundException(T("FileMissing"), path);
 
         using var extractor = string.IsNullOrEmpty(password)
             ? new SharpSevenZipExtractor(path)
@@ -57,7 +58,7 @@ public sealed class ArchiveService
 
     public ArchiveInfo Open(string path, string? forcedCodec = null, string? password = null)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException("找不到文件。", path);
+        if (!File.Exists(path)) throw new FileNotFoundException(T("FileMissing"), path);
 
         ArchiveKind kind = DetectKind(path);
         var info = kind == ArchiveKind.Zip
@@ -114,7 +115,7 @@ public sealed class ArchiveService
                 Entries = entries,
                 Engine = engine,
                 Note = encoding.IsAmbiguous
-                    ? "文件名编码判定把握不大，建议在“文件名编码”中手动确认。"
+                    ? T("EncodingUncertain")
                     : null,
             };
         }
@@ -147,14 +148,14 @@ public sealed class ArchiveService
                 Encoding = new NameEncodingResult
                 {
                     Codec = EncodingCandidates.Utf8.Name,
-                    DisplayName = allTrustworthy ? "UTF-8 (格式原生)" : "系统代码页 (可能不可靠)",
+                    DisplayName = allTrustworthy ? T("EncodingNative") : T("EncodingSystem"),
                     Trusted = allTrustworthy,
                 },
                 Entries = entries,
                 Engine = managed,
                 Note = allTrustworthy
                     ? null
-                    : "该格式的条目名由读取库按系统代码页解码，非 UTF-8 名称可能显示为乱码。",
+                    : T("EncodingSystemNote"),
             };
         }
         catch (Exception managedFailure)
@@ -176,7 +177,7 @@ public sealed class ArchiveService
                         CompressedSize = 0,
                         LastModified = d.LastWriteTime,
                         IsEncrypted = d.Encrypted,
-                        NameSource = "7z.dll (系统代码页)",
+                        NameSource = T("EncodingSevenZip"),
                         NameIsTrustworthy = false,
                     })
                     .ToList();
@@ -194,13 +195,13 @@ public sealed class ArchiveService
                     Encoding = NameEncodingResult.Forced(EncodingCandidates.SystemAnsiCodec()),
                     Entries = entries,
                     Engine = native,
-                    Note = "该格式由 7z.dll 处理；7z.dll 不做编码识别，非 UTF-8 名称可能显示为乱码。",
+                    Note = T("EncodingSevenZipNote"),
                 };
             }
             catch (Exception nativeFailure)
             {
                 throw new InvalidDataException(
-                    $"无法打开归档。\n托管读取器: {managedFailure.Message}\n7z.dll: {nativeFailure.Message}");
+                    T("ArchiveOpenError", managedFailure.Message, nativeFailure.Message));
             }
         }
     }
@@ -228,7 +229,7 @@ public sealed class ArchiveService
                 CompressedSize = entry.CompressedSize,
                 LastModified = entry.LastModifiedTime,
                 IsEncrypted = entry.IsEncrypted,
-                NameSource = "读取库解码",
+                NameSource = T("ReaderDecoded"),
                 NameIsTrustworthy = !suspicious,
             });
 
@@ -272,7 +273,7 @@ public sealed class ArchiveService
             CompressedSize = entry.CompressedSize,
             LastModified = entry.LastModified,
             IsEncrypted = entry.IsEncrypted,
-            NameSource = hasRealName ? entry.NameSource : "由压缩包名推导",
+            NameSource = hasRealName ? entry.NameSource : T("InferredFromName"),
             NameIsTrustworthy = hasRealName,
             RiskNote = entry.RiskNote,
             // Trust the size whenever the reader actually produced one (gzip's trailer and
@@ -348,7 +349,7 @@ public sealed class ArchiveService
             }
             catch (Exception ex)
             {
-                messages.Add($"创建目录失败 {directoryEntry.Name}: {ex.Message}");
+                messages.Add(T("CreateDirectoryFailed", directoryEntry.Name, ex.Message));
             }
         }
 
@@ -364,7 +365,7 @@ public sealed class ArchiveService
             if (!ArchivePaths.TryNormalize(entry.Name, out string relative, out string? warning))
             {
                 skipped++;
-                messages.Add($"已跳过不安全的路径: {entry.Name}");
+                messages.Add(T("UnsafePath", entry.Name));
                 continue;
             }
 
@@ -405,7 +406,7 @@ public sealed class ArchiveService
             catch (Exception ex)
             {
                 failed++;
-                messages.Add($"解压失败 {entry.Name}: {ex.Message}");
+                messages.Add(T("ExtractEntryFailed", entry.Name, ex.Message));
             }
         }
 
@@ -420,7 +421,7 @@ public sealed class ArchiveService
         var entries = CollectEntries(sources);
 
         if (!entries.Any(e => !e.IsDirectory))
-            throw new InvalidOperationException("没有可压缩的文件。");
+            throw new InvalidOperationException(T("NoFilesToCompress"));
 
         switch (options.Kind)
         {
@@ -431,7 +432,7 @@ public sealed class ArchiveService
                 WriteSevenZip(entries, destination, options);
                 break;
             default:
-                throw new NotSupportedException($"暂不支持创建 {FormatKind(options.Kind)} 格式。");
+                throw new NotSupportedException(T("UnsupportedCreate", FormatKind(options.Kind)));
         }
     }
 
@@ -641,6 +642,6 @@ public sealed class ArchiveService
         ArchiveKind.Iso => "ISO",
         ArchiveKind.Rpm => "RPM",
         ArchiveKind.Deb => "DEB",
-        _ => "未知",
+        _ => T("Unknown"),
     };
 }

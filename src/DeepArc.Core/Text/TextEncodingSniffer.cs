@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using System.Text;
 
 namespace DeepArc.Core.Text;
@@ -39,7 +40,7 @@ public static class TextEncodingSniffer
         catch (DecoderFallbackException) { /* not UTF-8, keep guessing */ }
 
         string bestCodec = "gb18030";
-        string bestDisplay = "简体中文 (GB18030/GBK)";
+        string bestDisplay = T("SimplifiedChinese");
         string bestText = string.Empty;
         double bestScore = double.NegativeInfinity;
 
@@ -66,7 +67,7 @@ public static class TextEncodingSniffer
         {
             // Nothing decoded cleanly: show something rather than nothing.
             bestText = EncodingCandidates.GetLenient("gb18030").GetString(bytes);
-            return new TextSniffResult("gb18030", "GB18030 (回退)", bestText, false);
+            return new TextSniffResult("gb18030", T("FallbackGB"), bestText, false);
         }
 
         return new TextSniffResult(bestCodec, bestDisplay, bestText, false);

@@ -1,3 +1,4 @@
+using static DeepArc.Core.Localization.TextCatalog;
 using DeepArc.Core.Text;
 using DeepArc.Core.Zip;
 using SharpCompress.Archives;
@@ -44,7 +45,7 @@ internal sealed class ZipEngine : IArchiveEngine
 
         if (_fallback.FilesCount != RawEntries.Count)
             throw new InvalidOperationException(
-                $"ZIP 条目数与 7z.dll 报告的不一致 ({RawEntries.Count} vs {_fallback.FilesCount})，无法安全回退解压。");
+                T("InconsistentZip", RawEntries.Count, _fallback.FilesCount));
 
         var buffer = new MemoryStream();
         _fallback.ExtractFile(index, buffer);
@@ -82,7 +83,7 @@ internal sealed class ManagedEngine : IArchiveEngine
         if (_entries[index] is IArchiveEntry entry)
             return entry.OpenEntryStream();
 
-        throw new NotSupportedException($"条目 {index} 不支持流式读取。");
+        throw new NotSupportedException(T("NoEntryStream", index));
     }
 
     public void Dispose() => _archive.Dispose();

@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Ink" Color="#172233" />
+    <SolidColorBrush x:Key="SecondaryInk" Color="#4B5D73" />
+    <SolidColorBrush x:Key="FaintInk" Color="#62738A" />
+    <SolidColorBrush x:Key="Accent" Color="#175FD2" />
+    <SolidColorBrush x:Key="PrimaryFill" Color="#175FD2" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#E8F1FF" />
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceQuiet" Color="#F5F8FC" />
+    <SolidColorBrush x:Key="Divider" Color="#E2E9F2" />
+    <SolidColorBrush x:Key="RowDivider" Color="#EFF3F8" />
+    <SolidColorBrush x:Key="FocusInk" Color="#112C58" />
+    <SolidColorBrush x:Key="HoverBorder" Color="#7293C4" />
+    <SolidColorBrush x:Key="Grip" Color="#CED9E7" />
+    <SolidColorBrush x:Key="RiskSurface" Color="#FFF2E7" />
+    <SolidColorBrush x:Key="RiskInk" Color="#923D24" />
+    <LinearGradientBrush x:Key="WindowSurface" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F8FAFD" />
+        <GradientStop Color="#EDF2F8" Offset="1" />
+    </LinearGradientBrush>
+</ResourceDictionary>
