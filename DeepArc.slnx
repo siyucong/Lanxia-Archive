@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DeepArc.App/DeepArc.App.csproj" />
+    <Project Path="src/DeepArc.Cli/DeepArc.Cli.csproj" />
+    <Project Path="src/DeepArc.Core/DeepArc.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DeepArc.Core.Tests/DeepArc.Core.Tests.csproj" />
+  </Folder>
+</Solution>

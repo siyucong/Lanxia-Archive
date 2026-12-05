@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DeepArc.Core</AssemblyName>
+    <RootNamespace>DeepArc.Core</RootNamespace>
+    <!-- legacy code pages (932 / 936 / 950 / 949) must stay available -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MIT: pure-managed reader/writer for zip, 7z, rar, tar, gz, bz2, xz, zstd -->
+    <PackageReference Include="SharpCompress" Version="1.0.0" />
+    <!-- LGPL-3.0-or-later: managed wrapper over 7z.dll (ships x86/x64 7z.dll) -->
+    <PackageReference Include="SharpSevenZip" Version="2.0.128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DeepArc.Core.Tests" />
+  </ItemGroup>
+
+</Project>
